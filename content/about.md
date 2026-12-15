@@ -16,24 +16,16 @@ I'm available on:
 
 [![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube)](https://www.youtube.com/@MasteredYTAditya) [![𝕏](https://img.shields.io/badge/%F0%9D%95%8F-000000?style=for-the-badge&logo=x)](https://x.com/MYTAditya) [![Reddit](https://img.shields.io/badge/Reddit-FF4500?style=for-the-badge&logo=reddit&logoColor=ffffff)](https://www.reddit.com/user/MYTAdityaOfficial) [![GameJolt](https://img.shields.io/badge/GameJolt-CCFF00?style=for-the-badge&logo=gamejolt&logoColor=000000)](https://gamejolt.com/@MYTAditya) [![Discord](https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=ffffff)](https://discord.com/users/808184827177336832) [![DeviantART](https://img.shields.io/badge/DeviantART-05CC47?style=for-the-badge&logo=deviantart&logoColor=ffffff)](https://www.deviantart.com/mytaditya) [![Roblox](https://img.shields.io/badge/Roblox-000000?style=for-the-badge&logo=roblox)](https://www.roblox.com/users/11410258705/profile) [![Google Play Games](https://img.shields.io/badge/Google%20Play%20Games-414141?style=for-the-badge&logo=googleplay)](https://my.play/AdityaTCP201) [![Xbox](https://img.shields.io/badge/Xbox-107C11?style=for-the-badge)](https://www.xbox.com/en-IN/play/user/AdityaTCP201) [![Minecraft](https://img.shields.io/badge/Minecraft-707070?style=for-the-badge)](https://launch.minecraft.net/profile/AdityaTCP201) [![Scratch](https://img.shields.io/badge/Scratch-855CD6?style=for-the-badge&logo=scratch&logoColor=ffffff)](https://scratch.mit.edu/users/MYTAditya) [![Steam](https://img.shields.io/badge/Steam-000000?style=for-the-badge&logo=steam)](https://steamcommunity.com/id/mytaditya) [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github)](https://github.com/MYTAditya) [![Duolingo](https://img.shields.io/badge/Duolingo-58CC02?style=for-the-badge&logo=duolingo&logoColor=ffffff)](https://www.duolingo.com/profile/AdityaTCP201) [![GOG.COM](https://img.shields.io/badge/GOG.COM-86328A?style=for-the-badge&logo=gogdotcom)](https://www.gog.com/u/AdityaTCP201)
 
-My Skills:
-
-<img id="skills-img" alt="Skills Icons" src="https://skills.syvixor.com/api/icons?i=html,css3,python,typescript,javascript,grok,x,xaml,termux,mysql,windows,microsoftaccess,microsoftexcel,yaml,scratch,adobephotoshop,android,youtube,androidstudio,aseprite,batch,linuxmint,visualstudiocode,gitbash,githubcopilot,github,githubpages,githubactions,vercel,hugo,markdown,c,capcut,brave,csv,googlechrome,adobeacrobat,aseprite,deepseek,discord,electron,gmail,googlegemini,googledrive,inkscape,linux,msdos,openvpn,peazip,protonvpn,sql,steam,svg,tailwindcss,toml,unity,veracrypt,virtualbox,bolt,vite,react,vue,claudeai,googlecolaboratory,reddit,gimp,7zip,bash,eslint,git,json,makecode,notepadplusplus,nodejs,obs,powershell,regex,shizuku,virustotal,vlc,protonmail,protonpass&perline=15&radius=85" />
-
 Anyways, have a good day!
 
 <script>
   document.addEventListener("DOMContentLoaded", function() {
     var isMobile = window.innerWidth <= 768;
     var imgWidth = isMobile ? 385 : 900;
-    var perLine = isMobile ? 7 : 15;
 
     // Patch only the values that differ between mobile and desktop
     document.getElementById("banner-img").width = imgWidth;
     document.getElementById("line-img").width = imgWidth;
     document.getElementById("typing-img").width = imgWidth;
-
-    var skillsImg = document.getElementById("skills-img");
-    skillsImg.src = skillsImg.src.replace(/perline=\d+/, "perline=" + perLine);
   });
 </script>
