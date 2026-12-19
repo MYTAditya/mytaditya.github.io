@@ -24,7 +24,9 @@ theme = "mana"
     assetPath = "images/logo.png"
 	
 [params.social]
+  youtube = "https://www.youtube.com/c/MasteredYTAditya"
   github = "https://github.com/MYTAditya"
+  reddit = "https://www.reddit.com/user/MYTAdityaOfficial"
   twitter = "MYTAditya"
   email = "mytaditya@proton.me"
 
