@@ -45,8 +45,9 @@
         <span id="player-cover-fallback">♪</span>
       </div>
       <div class="player-headings">
-        <div id="sc-title" class="player-title">Murder In My Mind</div>
-        <div id="sc-artist" class="player-artist">Kordhell</div>
+        <!-- Put the music and the artist name below -->
+        <div class="player-title">MURDER IN MY MIND</div>
+        <div class="player-artist">KORDHELL</div>
       </div>
       <div class="player-controls">
         <button type="button" id="sc-prev" aria-label="Restart track">⏮</button>
@@ -77,6 +78,7 @@
       style="position:absolute;left:-9999px;opacity:0;pointer-events:none;"
       allow="autoplay"
       src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fkordhell%2Fmurder-in-my-mind&auto_play=false&show_artwork=false">
+    <!-- Put the music available on SoundCloud above -->
     </iframe>
   </section>
 </div>
@@ -412,8 +414,6 @@
   if (!iframe || !window.SC || !window.SC.Widget) return;
 
   const widget = SC.Widget(iframe);
-  const titleEl = document.getElementById("sc-title");
-  const artistEl = document.getElementById("sc-artist");
   const toggleBtn = document.getElementById("sc-toggle");
   const prevBtn = document.getElementById("sc-prev");
   const nextBtn = document.getElementById("sc-next");
