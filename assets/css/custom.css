@@ -1,6 +1,13 @@
-/* ---------- Hugo Mana Accent Override (#a9e43a main, #01c45b hover/secondary) ---------- */
+/* ---------- Hugo Mana Accent Override ---------- */
 
 :root {
+  --bg-deep: #050505;
+  --bg-primary: #050505;
+  --bg-tertiary: rgba(255, 255, 255, 0.06);
+  --glass-surface: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --border-color: var(--glass-border);
+
   --accent-primary: #a9e43a;
   --accent-mid-purple: #01c45b;
   --accent-light-purple: #a9e43a;
@@ -17,7 +24,29 @@
   --tag-color: var(--accent-primary);
 }
 
+body {
+  background-color: #050505;
+  background-image: radial-gradient(
+    circle at 50% 25%,
+    rgba(169, 228, 58, 0.05) 0%,
+    rgba(5, 5, 5, 0.92) 55%,
+    #000000 100%
+  );
+}
+
+/* Header / sticky bar & player card if they set their own background */
+header,
+.navbar,
+.site-header,
+.player-card,
+.presence-card {
+  background-color: rgba(8, 8, 8, 0.92);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
 [data-theme="light"] {
+  --bg-deep: #ffffff;
+  --bg-primary: #ffffff;
   --glass-border: rgba(1, 196, 91, 0.5);
   --accent-primary: #01c45b;
   --accent-mid-purple: #a9e43a;
@@ -39,6 +68,7 @@
 }
 
 [data-theme="light"] body {
+  background-color: #ffffff;
   background-image: radial-gradient(
     circle at center,
     rgba(169, 228, 58, 0.2) 0%,
