@@ -1,3 +1,52 @@
+/* ---------- Hugo Mana Accent Override (#a9e43a main, #01c45b hover/secondary) ---------- */
+
+:root {
+  --accent-primary: #a9e43a;
+  --accent-mid-purple: #01c45b;
+  --accent-light-purple: #a9e43a;
+  --accent-hover: #01c45b;
+
+  --accent-primary-rgba-03: rgba(169, 228, 58, 0.3);
+  --accent-primary-rgba-05: rgba(169, 228, 58, 0.5);
+  --accent-light-purple-rgba-01: rgba(169, 228, 58, 0.1);
+  --accent-light-purple-rgba-03: rgba(169, 228, 58, 0.3);
+  --accent-mid-purple-rgba-05: rgba(1, 196, 91, 0.05);
+  --accent-mid-purple-rgba-01: rgba(1, 196, 91, 0.1);
+  --accent-mid-purple-rgba-02: rgba(1, 196, 91, 0.2);
+
+  --tag-color: var(--accent-primary);
+}
+
+[data-theme="light"] {
+  --glass-border: rgba(1, 196, 91, 0.5);
+  --accent-primary: #01c45b;
+  --accent-mid-purple: #a9e43a;
+  --accent-light-purple: #01c45b;
+  --accent-secondary: #01c45b;
+  --accent-hover: #a9e43a;
+  --border-color: var(--glass-border);
+
+  --accent-primary-rgba-03: rgba(1, 196, 91, 0.3);
+  --accent-primary-rgba-05: rgba(1, 196, 91, 0.5);
+  --accent-light-purple-rgba-01: rgba(1, 196, 91, 0.1);
+  --accent-light-purple-rgba-03: rgba(1, 196, 91, 0.3);
+  --accent-mid-purple-rgba-05: rgba(169, 228, 58, 0.05);
+  --accent-mid-purple-rgba-01: rgba(169, 228, 58, 0.1);
+  --accent-mid-purple-rgba-02: rgba(169, 228, 58, 0.2);
+
+  --tag-bg: rgba(1, 196, 91, 0.1);
+  --tag-color: #01c45b;
+}
+
+[data-theme="light"] body {
+  background-image: radial-gradient(
+    circle at center,
+    rgba(169, 228, 58, 0.2) 0%,
+    rgba(1, 196, 91, 0.1) 40%,
+    #ffffff 100%
+  );
+}
+
 /* ---------- Single article: tighter, more readable body ---------- */
 
 .post-title-main {
@@ -111,7 +160,7 @@
 }
 
 .contact-email:hover {
-  color: var(--accent-light-purple);
+  color: var(--accent-hover);
 }
 
 .contact-icon {
@@ -125,7 +174,7 @@
   align-items: center;
   gap: var(--spacing-sm);
   padding: 0.75rem 1.5rem;
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-mid-purple));
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-hover));
   color: #ffffff;
   font-weight: 600;
   border-radius: 0.5rem;
