@@ -34,14 +34,13 @@ body {
   );
 }
 
-/* Header / sticky bar & player card if they set their own background */
-header,
-.navbar,
-.site-header,
-.player-card,
-.presence-card {
-  background-color: rgba(8, 8, 8, 0.92);
-  border-color: rgba(255, 255, 255, 0.08);
+/* Keep headers transparent so no solid box sits behind titles */
+main header,
+article header,
+.page-header,
+.post-header {
+  background: transparent;
+  border-color: transparent;
 }
 
 [data-theme="light"] {
