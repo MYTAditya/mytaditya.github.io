@@ -92,6 +92,61 @@ article header,
   );
 }
 
+/* ---------- Table of Contents ---------- */
+
+.post-toc {
+  background-color: var(--bg-primary);
+  border-color: var(--border-color);
+}
+
+.post-toc summary,
+.post-toc .toc-title,
+.post-toc svg {
+  color: var(--accent-primary);
+}
+
+.post-toc a {
+  color: var(--text-secondary);
+  border-left-color: transparent;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.post-toc a:hover {
+  color: var(--accent-primary);
+  background-color: var(--accent-mid-purple-rgba-01);
+  border-left-color: var(--accent-hover);
+}
+
+.post-toc a.active,
+.post-toc .active > a,
+.post-toc [aria-current="true"] {
+  color: var(--accent-primary);
+  background-color: var(--accent-mid-purple-rgba-02);
+  border-left-color: var(--accent-hover);
+}
+
+[data-theme="light"] .post-toc {
+  background-color: var(--glass-block);
+  border-color: var(--border-color);
+}
+
+[data-theme="light"] .post-toc a:hover {
+  color: var(--accent-primary);
+  background-color: var(--accent-light-purple-rgba-01);
+  border-left-color: var(--accent-primary);
+}
+
+[data-theme="light"] .post-toc a.active,
+[data-theme="light"] .post-toc .active > a,
+[data-theme="light"] .post-toc [aria-current="true"] {
+  color: var(--accent-primary);
+  background-color: var(--accent-light-purple-rgba-03);
+  border-left-color: var(--accent-primary);
+}
+
 /* ---------- Single article: tighter, more readable body ---------- */
 
 .post-title-main {
