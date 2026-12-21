@@ -94,8 +94,12 @@ article header,
 
 /* ---------- Table of Contents ---------- */
 
-.post-toc {
-  background-color: var(--bg-primary);
+.post-toc,
+.post-toc > *,
+.post-toc nav,
+.post-toc .toc-content {
+  background-color: rgba(0, 0, 0, 0.96) !important;
+  background-image: none !important;
   border-color: var(--border-color);
 }
 
@@ -128,8 +132,12 @@ article header,
   border-left-color: var(--accent-hover);
 }
 
-[data-theme="light"] .post-toc {
-  background-color: var(--glass-block);
+[data-theme="light"] .post-toc,
+[data-theme="light"] .post-toc > *,
+[data-theme="light"] .post-toc nav,
+[data-theme="light"] .post-toc .toc-content {
+  background-color: var(--glass-block) !important;
+  background-image: none !important;
   border-color: var(--border-color);
 }
 
