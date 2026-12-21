@@ -92,6 +92,35 @@ article header,
   );
 }
 
+/* ---------- Breadcrumbs ---------- */
+
+.breadcrumb-nav,
+.breadcrumb-nav a,
+.breadcrumb-list a {
+  color: var(--accent-primary);
+}
+
+.breadcrumb-nav a:hover,
+.breadcrumb-list a:hover {
+  color: var(--accent-hover);
+}
+
+.breadcrumb-nav .breadcrumb-separator,
+.breadcrumb-list li::after {
+  color: var(--text-muted);
+}
+
+[data-theme="light"] .breadcrumb-nav,
+[data-theme="light"] .breadcrumb-nav a,
+[data-theme="light"] .breadcrumb-list a {
+  color: var(--accent-primary);
+}
+
+[data-theme="light"] .breadcrumb-nav a:hover,
+[data-theme="light"] .breadcrumb-list a:hover {
+  color: var(--accent-hover);
+}
+
 /* ---------- Table of Contents ---------- */
 
 .post-toc,
