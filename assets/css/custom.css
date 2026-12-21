@@ -34,6 +34,17 @@ body {
   );
 }
 
+/* Top sticky ribbon */
+.sticky-header {
+  background-color: rgba(5, 5, 5, 0.92);
+  border-bottom-color: var(--border-color);
+}
+
+.sticky-header .header-container,
+.sticky-header .header-nav {
+  background-color: transparent;
+}
+
 /* Keep headers transparent so no solid box sits behind titles */
 main header,
 article header,
@@ -64,6 +75,11 @@ article header,
 
   --tag-bg: rgba(1, 196, 91, 0.1);
   --tag-color: #01c45b;
+}
+
+[data-theme="light"] .sticky-header {
+  background-color: rgba(255, 255, 255, 0.92);
+  border-bottom-color: var(--border-color);
 }
 
 [data-theme="light"] body {
