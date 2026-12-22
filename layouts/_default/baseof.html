@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="{{ site.Language.LanguageCode }}" class="h-full">
+  <head>
+    {{ partial "head.html" . }}
+  </head>
+  <body class="flex flex-col min-h-screen{{ if eq site.Language.LanguageDirection "rtl" }} rtl{{ end }}">
+    <a href="#main-content" class="skip-to-main" aria-label="{{ i18n "skipToMain" }}"
+      >{{ i18n "skipToMain" }}</a
+    >
+    <header class="sticky-header">
+      <div class="header-container">
+        {{ partial "header.html" . }}
+      </div>
+      <div class="reading-progress-bar" aria-hidden="true"></div>
+    </header>
+
+    <main id="main-content" class="flex-1" role="main">
+      {{ block "main" . }}{{ end }}
+    </main>
+
+    <footer>
+      {{ partial "footer.html" . }}
+    </footer>
+
+    {{ partial "search-modal.html" . }}
+    {{ partial "mobile-menu.html" . }}
+    {{ partial "buy-me-coffee.html" . }}
+    {{ partial "scroll-to-top.html" . }}
+
+    {{ partial "head/js.html" . }}
+  </body>
+  <script>
+(function () {
+  if (!window.fetch || !window.history || !window.history.pushState) return;
+
+  const sameOriginInternal = (a) => {
+    if (!a || a.target === "_blank" || a.hasAttribute("download")) return false;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return false;
+    const url = new URL(a.href, window.location.origin);
+    if (url.origin !== window.location.origin) return false;
+    if (url.pathname.endsWith(".xml") || url.pathname.endsWith(".json")) return false;
+    return true;
+  };
+
+  let navigating = false;
+
+  async function navigateSoft(url, push = true) {
+    if (navigating) return;
+    navigating = true;
+    try {
+      const res = await fetch(url, { headers: { "X-Requested-With": "soft-nav" } });
+      if (!res.ok) {
+        window.location.href = url;
+        return;
+      }
+      const html = await res.text();
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const nextMain = doc.querySelector("main");
+      const currMain = document.querySelector("main");
+      if (!nextMain || !currMain) {
+        window.location.href = url;
+        return;
+      }
+
+      currMain.replaceWith(nextMain);
+      if (doc.title) document.title = doc.title;
+      if (push) window.history.pushState({ url }, "", url);
+      window.scrollTo({ top: 0, behavior: "instant" });
+
+      // Re-run any inline scripts inside the newly swapped <main> (e.g. about.md media sizer)
+      nextMain.querySelectorAll("script").forEach((oldScript) => {
+        const s = document.createElement("script");
+        Array.from(oldScript.attributes).forEach((attr) => s.setAttribute(attr.name, attr.value));
+        s.textContent = oldScript.textContent;
+        oldScript.replaceWith(s);
+      });
+    } catch (_) {
+      window.location.href = url;
+    } finally {
+      navigating = false;
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const link = e.target.closest("a");
+    if (!sameOriginInternal(link)) return;
+    e.preventDefault();
+    navigateSoft(link.href, true);
+  });
+
+  window.addEventListener("popstate", () => {
+    navigateSoft(window.location.href, false);
+  });
+})();
+</script>
+</html>
