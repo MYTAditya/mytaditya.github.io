@@ -43,6 +43,11 @@
     return true;
   };
 
+  const findContainer = (root) =>
+    root.querySelector("main") ||
+    root.querySelector(".main-content") ||
+    root.querySelector(".page-content");
+
   let navigating = false;
 
   async function navigateSoft(url, push = true) {
@@ -56,20 +61,40 @@
       }
       const html = await res.text();
       const doc = new DOMParser().parseFromString(html, "text/html");
-      const nextMain = doc.querySelector("main");
-      const currMain = document.querySelector("main");
-      if (!nextMain || !currMain) {
+      const nextContainer = findContainer(doc);
+      const currContainer = findContainer(document);
+      if (!nextContainer || !currContainer) {
         window.location.href = url;
         return;
       }
 
-      currMain.replaceWith(nextMain);
+      // Keep the live SoundCloud iframe alive across page swaps
+      const persistentPlayer = document.querySelector(".mana-widgets");
+      const playerAnchor = persistentPlayer ? persistentPlayer.parentNode : null;
+      const playerNextSibling = persistentPlayer ? persistentPlayer.nextSibling : null;
+
+      currContainer.replaceWith(nextContainer);
+
+      if (persistentPlayer && playerAnchor && !nextContainer.contains(persistentPlayer)) {
+        const targetParent = findContainer(nextContainer) || playerAnchor;
+        if (targetParent === playerAnchor) {
+          targetParent.insertBefore(persistentPlayer, playerNextSibling);
+        } else {
+          targetParent.appendChild(persistentPlayer);
+        }
+      }
+
       if (doc.title) document.title = doc.title;
       if (push) window.history.pushState({ url }, "", url);
-      window.scrollTo({ top: 0, behavior: "instant" });
 
-      // Re-run any inline scripts inside the newly swapped <main> (e.g. about.md media sizer)
-      nextMain.querySelectorAll("script").forEach((oldScript) => {
+      try {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      } catch (_) {
+        window.scrollTo(0, 0);
+      }
+
+      nextContainer.querySelectorAll("script").forEach((oldScript) => {
+        if (oldScript.src && oldScript.src.includes("soundcloud.com/player/api.js")) return;
         const s = document.createElement("script");
         Array.from(oldScript.attributes).forEach((attr) => s.setAttribute(attr.name, attr.value));
         s.textContent = oldScript.textContent;
@@ -94,5 +119,5 @@
     navigateSoft(window.location.href, false);
   });
 })();
-</script>
+  </script>
 </html>
