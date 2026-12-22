@@ -33,59 +33,70 @@
 (function () {
   if (!window.fetch || !window.history || !window.history.pushState) return;
 
-  const sameOriginInternal = (a) => {
-    if (!a || a.target === "_blank" || a.hasAttribute("download")) return false;
-    const href = a.getAttribute("href");
-    if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return false;
-    const url = new URL(a.href, window.location.origin);
+  const isSoftEligible = (anchor) => {
+    if (!anchor || anchor.target === "_blank" || anchor.hasAttribute("download")) return false;
+    const raw = anchor.getAttribute("href");
+    if (!raw || raw.startsWith("#") || raw.startsWith("mailto:") || raw.startsWith("tel:")) return false;
+
+    let url;
+    try {
+      url = new URL(anchor.href, window.location.href);
+    } catch (_) {
+      return false;
+    }
+
     if (url.origin !== window.location.origin) return false;
-    if (url.pathname.endsWith(".xml") || url.pathname.endsWith(".json")) return false;
+    if (/\.(xml|json|pdf|zip|png|jpg|jpeg|webp|gif|svg)(\?|$)/i.test(url.pathname)) return false;
     return true;
   };
 
   const findContainer = (root) =>
     root.querySelector("main") ||
     root.querySelector(".main-content") ||
-    root.querySelector(".page-content");
+    root.querySelector(".page-content") ||
+    root.querySelector("#content");
 
-  let navigating = false;
+  let busy = false;
 
-  async function navigateSoft(url, push = true) {
-    if (navigating) return;
-    navigating = true;
+  async function softGo(targetUrl, pushState) {
+    if (busy) return;
+    busy = true;
     try {
-      const res = await fetch(url, { headers: { "X-Requested-With": "soft-nav" } });
-      if (!res.ok) {
-        window.location.href = url;
+      const resp = await fetch(targetUrl, {
+        credentials: "same-origin",
+        headers: { "X-Requested-With": "soft-nav" }
+      });
+      if (!resp.ok) {
+        window.location.assign(targetUrl);
         return;
       }
-      const html = await res.text();
+
+      const html = await resp.text();
       const doc = new DOMParser().parseFromString(html, "text/html");
-      const nextContainer = findContainer(doc);
-      const currContainer = findContainer(document);
-      if (!nextContainer || !currContainer) {
-        window.location.href = url;
+      const nextBox = findContainer(doc);
+      const currBox = findContainer(document);
+      if (!nextBox || !currBox) {
+        window.location.assign(targetUrl);
         return;
       }
 
-      // Keep the live SoundCloud iframe alive across page swaps
-      const persistentPlayer = document.querySelector(".mana-widgets");
-      const playerAnchor = persistentPlayer ? persistentPlayer.parentNode : null;
-      const playerNextSibling = persistentPlayer ? persistentPlayer.nextSibling : null;
+      const player = document.querySelector(".mana-widgets");
+      const playerParent = player ? player.parentNode : null;
+      const playerNext = player ? player.nextSibling : null;
 
-      currContainer.replaceWith(nextContainer);
+      currBox.replaceWith(nextBox);
 
-      if (persistentPlayer && playerAnchor && !nextContainer.contains(persistentPlayer)) {
-        const targetParent = findContainer(nextContainer) || playerAnchor;
-        if (targetParent === playerAnchor) {
-          targetParent.insertBefore(persistentPlayer, playerNextSibling);
+      if (player && playerParent && !nextBox.contains(player)) {
+        const dest = findContainer(nextBox) || playerParent;
+        if (dest === playerParent) {
+          dest.insertBefore(player, playerNext);
         } else {
-          targetParent.appendChild(persistentPlayer);
+          dest.appendChild(player);
         }
       }
 
       if (doc.title) document.title = doc.title;
-      if (push) window.history.pushState({ url }, "", url);
+      if (pushState) window.history.pushState({ url: targetUrl }, "", targetUrl);
 
       try {
         window.scrollTo({ top: 0, behavior: "instant" });
@@ -93,31 +104,39 @@
         window.scrollTo(0, 0);
       }
 
-      nextContainer.querySelectorAll("script").forEach((oldScript) => {
+      nextBox.querySelectorAll("script").forEach((oldScript) => {
         if (oldScript.src && oldScript.src.includes("soundcloud.com/player/api.js")) return;
-        const s = document.createElement("script");
-        Array.from(oldScript.attributes).forEach((attr) => s.setAttribute(attr.name, attr.value));
-        s.textContent = oldScript.textContent;
-        oldScript.replaceWith(s);
+        const fresh = document.createElement("script");
+        Array.from(oldScript.attributes).forEach((a) => fresh.setAttribute(a.name, a.value));
+        fresh.textContent = oldScript.textContent;
+        oldScript.replaceWith(fresh);
       });
     } catch (_) {
-      window.location.href = url;
+      window.location.assign(targetUrl);
     } finally {
-      navigating = false;
+      busy = false;
     }
   }
 
   document.addEventListener("click", (e) => {
-    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const link = e.target.closest("a");
-    if (!sameOriginInternal(link)) return;
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const anchor = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!isSoftEligible(anchor)) return;
+
+    // Same-page hash link: let browser handle normally
+    const nextUrl = new URL(anchor.href, window.location.href);
+    if (nextUrl.pathname === window.location.pathname && nextUrl.search === window.location.search && nextUrl.hash) {
+      return;
+    }
+
     e.preventDefault();
-    navigateSoft(link.href, true);
-  });
+    e.stopPropagation();
+    softGo(nextUrl.href, true);
+  }, true);
 
   window.addEventListener("popstate", () => {
-    navigateSoft(window.location.href, false);
+    softGo(window.location.href, false);
   });
 })();
-  </script>
+</script>
 </html>
