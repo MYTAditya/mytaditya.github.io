@@ -254,13 +254,13 @@
 }
 
 .player-marquee.is-overflowing .player-title {
-  padding-right: 2rem;
-  animation: sc-marquee 9s linear infinite alternate;
+  padding-right: 1.5rem;
+  animation: sc-marquee 3.6s ease-in-out infinite alternate;
 }
 
 @keyframes sc-marquee {
-  0%, 15% { transform: translateX(0); }
-  85%, 100% { transform: translateX(calc(-1 * var(--sc-overflow, 0px))); }
+  0%, 8% { transform: translateX(0); }
+  92%, 100% { transform: translateX(calc(-1 * var(--sc-overflow, 0px))); }
 }
 
 .player-artist {
@@ -317,28 +317,63 @@
   width: 30px;
   height: 30px;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
   background: color-mix(in srgb, currentColor 8%, transparent);
   color: currentColor;
   display: grid;
   place-items: center;
   cursor: pointer;
   padding: 0;
-  transition: transform 0.12s ease, background-color 0.15s ease;
+  transition: transform 0.1s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 }
 
 .ctrl-btn:hover {
-  background: color-mix(in srgb, currentColor 18%, transparent);
+  background: color-mix(in srgb, #a9e43a 24%, transparent);
+  border-color: #a9e43a;
+  color: #a9e43a;
 }
 
 .ctrl-btn:active {
-  transform: scale(0.92);
+  transform: scale(0.88);
+  background: #01c45b;
+  border-color: #01c45b;
+  color: #060806;
+}
+
+.ctrl-btn:focus-visible {
+  outline: 2px solid #a9e43a;
+  outline-offset: 2px;
 }
 
 .ctrl-btn.is-primary {
   background: #a9e43a;
   border-color: #a9e43a;
-  color: #0b0d0a;
+  color: #060806;
+}
+
+.ctrl-btn.is-primary:hover {
+  background: #01c45b;
+  border-color: #01c45b;
+  color: #060806;
+}
+
+.ctrl-btn.is-primary[aria-pressed="true"] {
+  background: #01c45b;
+  border-color: #01c45b;
+  color: #060806;
+}
+
+.ctrl-btn.is-primary[aria-pressed="true"]:hover {
+  background: #a9e43a;
+  border-color: #a9e43a;
+  color: #060806;
+}
+
+.ctrl-btn.is-primary:active {
+  transform: scale(0.88);
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #060806;
 }
 
 .ctrl-btn svg {
