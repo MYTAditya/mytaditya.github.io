@@ -131,33 +131,68 @@
     });
   }
 
+  // Try each image address in turn; hide the image if none of them load
+  function setImage(img, urls) {
+    const list = urls.filter(Boolean);
+    const key = list.join(" ");
+    if (img.dataset.key === key) return;
+    img.dataset.key = key;
+    let i = 0;
+    const next = () => {
+      img.classList.toggle("is-hidden", i >= list.length);
+      if (i < list.length) img.src = list[i++];
+    };
+    img.onerror = next;
+    next();
+  }
+
+  function assetUrl(appId, image) {
+    if (!image) return null;
+    if (image.startsWith("mp:")) return `https://media.discordapp.net/${image.slice(3)}`;
+    return appId ? `https://cdn.discordapp.com/app-assets/${appId}/${image}.png` : null;
+  }
+
   function renderPresence() {
     const card = $("discord-presence");
-    if (!card || !presence) return;
+    if (!card) return;
+    if (!presence) { card.style.display = "none"; return; }
     const d = presence;
     card.style.display = "flex";
     $("dc-status-dot").className = "discord-dot is-" + d.discord_status;
     $("dc-status-dot").title = d.discord_status;
-    const user = d.discord_user;
-    if (user) {
-      $("dc-username").textContent = user.global_name || user.username;
-      if (user.avatar) $("dc-avatar").src = `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=128`;
+
+    const user = d.discord_user || {};
+    $("dc-username").textContent = user.global_name || user.username || "";
+    if (user.avatar) $("dc-avatar").src = `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=128`;
+
+    // Server tag, shown only if the account displays one
+    const guild = user.primary_guild;
+    const hasTag = !!(guild && guild.identity_enabled && guild.tag);
+    $("dc-tag").classList.toggle("is-hidden", !hasTag);
+    if (hasTag) {
+      $("dc-tag-text").textContent = guild.tag;
+      setImage($("dc-tag-icon"), [guild.badge &&
+        `https://cdn.discordapp.com/clan-badges/${guild.identity_guild_id}/${guild.badge}.png?size=32`]);
     }
-    const game = (d.activities || []).find((a) => a.type === 0);
+
+    const games = (d.activities || []).filter((a) => a.type === 0);
+    const game = games.find((a) => a.assets && a.assets.large_image) || games[0];
     const main = $("dc-activity-main");
-    main.textContent = game ? "Playing " : "Online on Discord";
+    main.textContent = game ? "Playing " : "No game right now";
     if (game) {
       const name = document.createElement("strong");
       name.textContent = game.name;
       main.appendChild(name);
     }
-    $("dc-activity-sub").textContent = game ? game.details || game.state || "" : "";
-    const img = game && game.assets && game.assets.large_image;
-    if (img && game.application_id) {
-      $("dc-asset").src = img.startsWith("mp:")
-        ? `https://media.discordapp.net/${img.slice(3)}`
-        : `https://cdn.discordapp.com/app-assets/${game.application_id}/${img}.png`;
-    }
+    $("dc-activity-sub").textContent = game ? [game.details, game.state].filter(Boolean).join(" · ") : "";
+
+    // Game art, else the game's app icon (dcdn.dstn.to is a third-party lookup), else nothing
+    const id = game && game.application_id;
+    setImage($("dc-asset"), game ? [
+      assetUrl(id, game.assets && game.assets.large_image),
+      id && `https://dcdn.dstn.to/app-icons/${id}.png?size=128`,
+    ] : []);
+    syncLayout();
   }
 
   // Scroll the title and artist when they don't fit, and keep the widgets inside their parent
@@ -201,11 +236,18 @@
   };
   window.initPlayerUI();
 
-  fetch(`https://api.lanyard.rest/v1/users/${DISCORD_USER_ID}`)
-    .then((r) => (r.ok ? r.json() : null))
-    .then((res) => {
-      const d = res && res.data;
-      if (d && d.discord_status && d.discord_status !== "offline") { presence = d; renderPresence(); }
-    })
-    .catch(() => {});
+  // Refresh every 15 seconds so a new game shows up without reloading
+  function loadPresence() {
+    fetch(`https://api.lanyard.rest/v1/users/${DISCORD_USER_ID}`, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        const d = res && res.data;
+        if (!d) return;
+        presence = d.discord_status && d.discord_status !== "offline" ? d : null;
+        renderPresence();
+      })
+      .catch(() => {});
+  }
+  loadPresence();
+  setInterval(loadPresence, 15000);
 })();
