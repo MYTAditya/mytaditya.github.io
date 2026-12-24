@@ -160,6 +160,26 @@
     }
   }
 
+  // Scroll the title and artist when they don't fit, and keep the widgets inside their parent
+  let observer = null;
+  function syncLayout() {
+    const wrap = document.querySelector(".mana-widgets");
+    if (!wrap) return;
+    const parent = wrap.parentElement.clientWidth;
+    wrap.style.setProperty("--widget-width", Math.max(220, Math.min(parent, window.innerWidth) - 24) + "px");
+    wrap.querySelectorAll(".player-marquee").forEach((box) => {
+      const text = box.firstElementChild;
+      box.classList.remove("is-overflowing");
+      const overflow = text.scrollWidth - box.clientWidth;
+      if (overflow > 2) {
+        text.style.setProperty("--sc-overflow", overflow + "px");
+        box.classList.add("is-overflowing");
+      }
+    });
+  }
+  window.addEventListener("resize", syncLayout, { passive: true });
+  if (document.fonts) document.fonts.ready.then(syncLayout);
+
   // Called on first load and after every soft navigation
   window.initPlayerUI = function () {
     const cover = $("player-cover-img");
@@ -171,6 +191,13 @@
     isSeeking = false;
     render();
     renderPresence();
+    syncLayout();
+    if (observer) observer.disconnect();
+    const wrap = document.querySelector(".mana-widgets");
+    if (wrap && window.ResizeObserver) {
+      observer = new ResizeObserver(syncLayout);
+      observer.observe(wrap.parentElement);
+    }
   };
   window.initPlayerUI();
 
