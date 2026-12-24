@@ -13,14 +13,16 @@
 
     <div class="discord-meta">
       <div class="discord-user-row">
-        <span id="dc-username">MYTAditya</span>
-        <span class="discord-badge">&lt;/&gt;</span>
+        <div class="player-marquee dc-name">
+          <div id="dc-username">MYTAditya</div>
+        </div>
+        <span id="dc-tag" class="discord-badge is-hidden"><img id="dc-tag-icon" alt="" /><span id="dc-tag-text"></span></span>
       </div>
-      <div id="dc-activity-main" class="discord-activity-main">
-        Playing <strong>SKlauncher 4.0</strong>
+      <div class="player-marquee">
+        <div id="dc-activity-main" class="discord-activity-main"></div>
       </div>
-      <div id="dc-activity-sub" class="discord-activity-sub">
-        Playing Minecraft
+      <div class="player-marquee">
+        <div id="dc-activity-sub" class="discord-activity-sub"></div>
       </div>
     </div>
 
@@ -405,5 +407,35 @@
 }
 .ctrl-btn:active {
   transform: scale(0.88);
+}
+/* Discord card: scrolling text, server tag, hover glow */
+.discord-card {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.discord-card:hover {
+  border-color: var(--accent-primary, #a9e43a);
+  box-shadow: 0 0 16px var(--accent-primary-rgba-05, rgba(169, 228, 58, 0.5));
+}
+.discord-user-row .dc-name { width: auto; flex: 0 1 auto; min-width: 0; }
+#dc-username, .discord-activity-main, .discord-activity-sub {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: visible;
+}
+.discord-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex: 0 0 auto;
+}
+.discord-badge img { width: 14px; height: 14px; }
+.discord-dot.is-dnd::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 3.5px;
+  height: 2px;
+  background: #fff;
 }
 </style>
