@@ -1,0 +1,184 @@
+// One player per tab. Tabs share state: only one tab makes sound, all show and control it.
+(function () {
+  const COVER = "https://i1.sndcdn.com/artworks-24UT7UzWHbeNAya7-4R911Q-t500x500.jpg";
+  const DISCORD_USER_ID = "808184827177336832";
+  const KEY = "mana_player";
+  const TAB = Math.random().toString(36).slice(2);
+  const channel = window.BroadcastChannel ? new BroadcastChannel(KEY) : null;
+  const $ = (id) => document.getElementById(id);
+
+  const state = { playing: false, position: 0, duration: 0 };
+  try { state.position = Number(JSON.parse(localStorage.getItem(KEY)).position) || 0; } catch (e) {}
+
+  let widget = null;
+  let pendingSeek = null;
+  let remote = null; // { id, seen } when another tab owns the audio
+  let isOwner = false;
+  let isSeeking = false;
+  let presence = null;
+
+  const remoteAlive = () => remote && Date.now() - remote.seen < 5000;
+  const send = (msg) => channel && channel.postMessage(Object.assign({ from: TAB }, msg));
+  const save = () => {
+    try { localStorage.setItem(KEY, JSON.stringify({ position: state.position })); } catch (e) {}
+  };
+  const publish = () => { if (isOwner) { send({ type: "state", state }); save(); } };
+  const fmt = (ms) => {
+    const s = Math.floor((ms || 0) / 1000);
+    return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  };
+
+  function render() {
+    const btn = $("sc-toggle");
+    if (!btn) return; // this page has no player UI; audio carries on
+    $("sc-icon-play").classList.toggle("is-hidden", state.playing);
+    $("sc-icon-pause").classList.toggle("is-hidden", !state.playing);
+    btn.setAttribute("aria-pressed", String(state.playing));
+    btn.setAttribute("aria-label", state.playing ? "Pause track" : "Play track");
+    if (state.duration) {
+      $("sc-duration").textContent = fmt(state.duration);
+      $("sc-seek").max = state.duration;
+    }
+    if (!isSeeking) {
+      $("sc-seek").value = state.position;
+      $("sc-current").textContent = fmt(state.position);
+    }
+  }
+
+  function run(action, value) {
+    if (!widget) return;
+    if (action === "seek") {
+      state.position = value;
+      if (state.playing) widget.seekTo(value);
+      else { pendingSeek = value; widget.seekTo(value); }
+      publish(); save(); render();
+    } else if (state.playing) {
+      widget.pause();
+    } else {
+      pendingSeek = state.position;
+      widget.play();
+    }
+  }
+
+  // Send the command to the tab that owns the audio, otherwise run it here
+  function control(action, value) {
+    if (remoteAlive()) send({ type: "command", to: remote.id, action, value });
+    else run(action, value);
+  }
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest && e.target.closest("#sc-toggle, #sc-prev, #sc-next");
+    if (!btn) return;
+    if (btn.id === "sc-toggle") control("toggle");
+    else if (btn.id === "sc-prev") control("seek", 0);
+    else if (state.duration) control("seek", state.duration);
+  });
+  document.addEventListener("input", (e) => {
+    if (e.target.id !== "sc-seek") return;
+    isSeeking = true;
+    $("sc-current").textContent = fmt(Number(e.target.value));
+  });
+  document.addEventListener("change", (e) => {
+    if (e.target.id !== "sc-seek") return;
+    isSeeking = false;
+    control("seek", Number(e.target.value));
+  });
+
+  if (channel) {
+    channel.onmessage = ({ data }) => {
+      if (data.type === "hello") publish();
+      else if (data.type === "command" && data.to === TAB) run(data.action, data.value);
+      else if (data.type === "bye" && remote && remote.id === data.from) {
+        remote = null; state.playing = false; render();
+      } else if (data.type === "state") {
+        // A paused owner must not override a tab that is playing
+        if (isOwner && state.playing && !data.state.playing) return;
+        const wasPlayingHere = isOwner && state.playing;
+        isOwner = false;
+        remote = { id: data.from, seen: Date.now() };
+        Object.assign(state, data.state);
+        if (wasPlayingHere && widget) widget.pause();
+        render();
+      }
+    };
+    send({ type: "hello" });
+    setInterval(() => {
+      if (isOwner) publish();
+      else if (remote && !remoteAlive()) { remote = null; state.playing = false; render(); }
+    }, 1000);
+  }
+  window.addEventListener("pagehide", () => { if (isOwner) { save(); send({ type: "bye" }); } });
+
+  if (window.SC && $("sc-widget")) {
+    widget = SC.Widget($("sc-widget"));
+    const E = SC.Widget.Events;
+    widget.bind(E.READY, () => widget.getDuration((ms) => { state.duration = ms || 0; render(); }));
+    widget.bind(E.PLAY, () => {
+      isOwner = true; remote = null; state.playing = true;
+      if (pendingSeek) widget.seekTo(pendingSeek);
+      pendingSeek = null;
+      publish(); render();
+    });
+    widget.bind(E.PAUSE, () => {
+      if (!isOwner) return; // paused because another tab took over
+      state.playing = false; publish(); render();
+    });
+    widget.bind(E.FINISH, () => { state.playing = false; state.position = 0; publish(); render(); });
+    widget.bind(E.PLAY_PROGRESS, (e) => {
+      if (!isOwner || !state.playing || pendingSeek !== null) return;
+      state.position = e.currentPosition;
+      publish(); render();
+    });
+  }
+
+  function renderPresence() {
+    const card = $("discord-presence");
+    if (!card || !presence) return;
+    const d = presence;
+    card.style.display = "flex";
+    $("dc-status-dot").className = "discord-dot is-" + d.discord_status;
+    $("dc-status-dot").title = d.discord_status;
+    const user = d.discord_user;
+    if (user) {
+      $("dc-username").textContent = user.global_name || user.username;
+      if (user.avatar) $("dc-avatar").src = `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=128`;
+    }
+    const game = (d.activities || []).find((a) => a.type === 0);
+    const main = $("dc-activity-main");
+    main.textContent = game ? "Playing " : "Online on Discord";
+    if (game) {
+      const name = document.createElement("strong");
+      name.textContent = game.name;
+      main.appendChild(name);
+    }
+    $("dc-activity-sub").textContent = game ? game.details || game.state || "" : "";
+    const img = game && game.assets && game.assets.large_image;
+    if (img && game.application_id) {
+      $("dc-asset").src = img.startsWith("mp:")
+        ? `https://media.discordapp.net/${img.slice(3)}`
+        : `https://cdn.discordapp.com/app-assets/${game.application_id}/${img}.png`;
+    }
+  }
+
+  // Called on first load and after every soft navigation
+  window.initPlayerUI = function () {
+    const cover = $("player-cover-img");
+    if (cover) {
+      cover.onerror = () => cover.classList.add("is-hidden");
+      cover.classList.remove("is-hidden");
+      cover.src = COVER;
+    }
+    isSeeking = false;
+    render();
+    renderPresence();
+  };
+  window.initPlayerUI();
+
+  fetch(`https://api.lanyard.rest/v1/users/${DISCORD_USER_ID}`)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((res) => {
+      const d = res && res.data;
+      if (d && d.discord_status && d.discord_status !== "offline") { presence = d; renderPresence(); }
+    })
+    .catch(() => {});
+})();
