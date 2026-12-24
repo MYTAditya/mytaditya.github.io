@@ -64,7 +64,24 @@
             {{ partial "post-card.html" (dict "page" . "limit" 0) }}
           {{ end }}
         </div>
-        <br><a href="{{ "/articles/" | relLangURL }}" class="tag-nav-link">View all articles →</a>
+        <br>
+        <div class="tags-back" style="display: grid; place-items: center">
+          <a href="{{ "/articles/" | relLangURL }}" class="tag-nav-link">
+            <svg 
+              xmlns="http://www.w3.org/2000/svg" 
+              class="back-icon" 
+              fill="none" 
+              viewBox="0 0 24 24" 
+              stroke="currentColor">
+              <path 
+                stroke-linecap="round" 
+                stroke-linejoin="round" 
+                stroke-width="2" 
+                d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+            View all Articles
+          </a>
+        </div>
       </section>
     {{ end }}
   </div>
