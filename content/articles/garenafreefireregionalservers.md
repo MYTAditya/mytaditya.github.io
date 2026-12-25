@@ -3,10 +3,12 @@ date: ''
 title: 'Garena Free Fire Regional Servers'
 draft: true
 tags: ["Garena Free Fire", "Regional Servers", "Gaming"]
-image: ""
+image: "https://img.youtube.com/vi/YWwxXOEX_4U/0.jpg"
 ---
 
-There are a bunch of articles, posts, blogs, and videos available with the same title, "Garena Free Fire Servers", but did you know most of them aren't even tested practically? Most of them contain wrong information, either a little or a lot. That's why I've tested it myself using VPNs and found a total of 15 servers that currently exist. Well, the number of servers may be predicted by looking at the supported languages of [Free Fire](https://play.google.com/store/apps/details?id=com.dts.freefireth), <img width="765" height="447" alt="Languages" src="https://github.com/user-attachments/assets/d6f66467-db4b-4bde-9951-da9e9d9eeb1a" />
+There are a bunch of articles, posts, blogs, and videos available with the same title, "Garena Free Fire Servers", but did you know most of them aren't even tested practically? Most of them contain wrong information, either a little or a lot. That's why I've tested it myself using VPNs and found a total of 15 servers that currently exist. Well, the number of servers may be predicted by looking at the supported languages of [Free Fire](https://play.google.com/store/apps/details?id=com.dts.freefireth),
+
+<img width="765" height="447" alt="Languages" src="https://github.com/user-attachments/assets/d6f66467-db4b-4bde-9951-da9e9d9eeb1a" />
 
 but I wanted to see the exact number and names of the servers. I'll share my UIDs so you can verify that I have accounts on the specified servers. Also, I'll tell you some special details for certain servers. The details shared in this article are accurate—I guarantee it.
 
@@ -80,25 +82,45 @@ Before I talk about all the servers, I want to cover the types of regions, altho
 
 <img width="167" height="81" alt="IND 1" src="https://github.com/user-attachments/assets/8323e999-58f8-4e31-8ebc-eba1a2a644f4" />
 
-The India server is a strict server and has a special separate client from [Free Fire by GARENA INTERNATIONAL I](https://play.google.com/store/apps/details?id=com.dts.freefireth), which is [Free Fire India by Garena International III](https://play.google.com/store/apps/details?id=com.garena.game.ffi); however, its client-side backend is similar to [Free Fire by GARENA INTERNATIONAL I](https://play.google.com/store/apps/details?id=com.dts.freefireth). With an Indian IP, you can log in either to [Free Fire MAX by GARENA INTERNATIONAL I](https://play.google.com/store/apps/details?id=com.dts.freefiremax) or [Free Fire India by Garena International III](https://play.google.com/store/apps/details?id=com.garena.game.ffi), because [**Free Fire** by GARENA INTERNATIONAL I **is banned in India**](https://en.wikipedia.org/wiki/Free_Fire_(video_game)#:~:text=On%2014%20February%202022%2C%20the%20India's,Act%2C%20Constitution%20of%20India.). <img width="986" height="603" alt="IND 7" src="https://github.com/user-attachments/assets/7b5f2af7-2ec8-462f-a499-1c30d6195876" />
+The India server is a strict server and has a special separate client from [Free Fire by GARENA INTERNATIONAL I](https://play.google.com/store/apps/details?id=com.dts.freefireth), which is [Free Fire India by Garena International III](https://play.google.com/store/apps/details?id=com.garena.game.ffi); however, its client-side backend is similar to [Free Fire by GARENA INTERNATIONAL I](https://play.google.com/store/apps/details?id=com.dts.freefireth). With an Indian IP, you can log in either to [Free Fire MAX by GARENA INTERNATIONAL I](https://play.google.com/store/apps/details?id=com.dts.freefiremax) or [Free Fire India by Garena International III](https://play.google.com/store/apps/details?id=com.garena.game.ffi), because [**Free Fire** by GARENA INTERNATIONAL I **is banned in India**](https://en.wikipedia.org/wiki/Free_Fire_(video_game)#:~:text=On%2014%20February%202022%2C%20the%20India's,Act%2C%20Constitution%20of%20India.).
 
-The server-side backend is different, which is why it requires a client restart if you're switching from a server powered by the main server-side backend on the [Free Fire MAX](https://play.google.com/store/apps/details?id=com.dts.freefiremax) client; <img width="1600" height="424" alt="NA 3" src="https://github.com/user-attachments/assets/728eb15b-da04-4288-a5a8-059ff518fef1" />
+<img width="986" height="603" alt="IND 7" src="https://github.com/user-attachments/assets/7b5f2af7-2ec8-462f-a499-1c30d6195876" />
 
-otherwise, you'll have to use the [Free Fire India](https://play.google.com/store/apps/details?id=com.garena.game.ffi) client. You can't log in with regional server accounts other than an India server account if you're using [Free Fire India](https://play.google.com/store/apps/details?id=com.garena.game.ffi); <img width="986" height="602" alt="IND 9" src="https://github.com/user-attachments/assets/e57e16f8-a3a8-4dfd-b243-57f62b7001be" />
+The server-side backend is different, which is why it requires a client restart if you're switching from a server powered by the main server-side backend on the [Free Fire MAX](https://play.google.com/store/apps/details?id=com.dts.freefiremax) client;
 
-and if you're using [Free Fire MAX](https://play.google.com/store/apps/details?id=com.dts.freefiremax), you may get an error in some versions of it if you try to log in with other regional server accounts, prompting you to download [Free Fire by GARENA INTERNATIONAL I](https://play.google.com/store/apps/details?id=com.dts.freefireth) instead. <img width="986" height="602" alt="IND 10" src="https://github.com/user-attachments/assets/cec6934a-37d5-4c89-85d9-2b230b8dc63b" />
+<img width="1600" height="424" alt="NA 3" src="https://github.com/user-attachments/assets/728eb15b-da04-4288-a5a8-059ff518fef1" />
 
-You may require age verification. It will first ask if you're "Below 18" or "18 or above". <img width="765" height="448" alt="IND 5" src="https://github.com/user-attachments/assets/3991a381-cb16-4313-8464-f57bc507298e" />
+otherwise, you'll have to use the [Free Fire India](https://play.google.com/store/apps/details?id=com.garena.game.ffi) client. You can't log in with regional server accounts other than an India server account if you're using [Free Fire India](https://play.google.com/store/apps/details?id=com.garena.game.ffi);
 
-If you're "18 or above", no further information will be needed. If you're "Below 18", it will ask for a Mobile Number (with only the Indian calling code available), and the verification is done through OTP. <img width="765" height="446" alt="IND 6" src="https://github.com/user-attachments/assets/500fce64-275f-4da3-87cf-9f26e80f8ef3" />
+<img width="986" height="602" alt="IND 9" src="https://github.com/user-attachments/assets/e57e16f8-a3a8-4dfd-b243-57f62b7001be" />
 
-You may see "Information" pop-ups in the lobby <img width="547" height="297" alt="IND 8" src="https://github.com/user-attachments/assets/6be25d0a-f324-46ca-80aa-e3ab557a583d" />
+and if you're using [Free Fire MAX](https://play.google.com/store/apps/details?id=com.dts.freefiremax), you may get an error in some versions of it if you try to log in with other regional server accounts, prompting you to download [Free Fire by GARENA INTERNATIONAL I](https://play.google.com/store/apps/details?id=com.dts.freefireth) instead.
 
-(or "Free Fire India" pop-ups if you're using the [Free Fire India](https://play.google.com/store/apps/details?id=com.garena.game.ffi) client) <img width="548" height="297" alt="IND 3" src="https://github.com/user-attachments/assets/3a918705-8fdf-40ab-8582-f48469b1a1a8" />
+<img width="986" height="602" alt="IND 10" src="https://github.com/user-attachments/assets/cec6934a-37d5-4c89-85d9-2b230b8dc63b" />
 
-and during matchmaking. <img width="1600" height="304" alt="IND 4" src="https://github.com/user-attachments/assets/e7242a9a-8348-4674-8ec7-be69e1ac568e" />
+You may require age verification. It will first ask if you're "Below 18" or "18 or above".
 
-You may get Indian country-specific events. The store is similar to the Singapore server. Avatars, Characters, and Pets are available for Gold. Users of this server can't access the [Free Fire Advance](https://ff-advance.ff.garena.com) server. <img width="558" height="419" alt="NA 4" src="https://github.com/user-attachments/assets/409780fc-e59b-46a3-84ad-f58a03bbab01" />
+<img width="765" height="448" alt="IND 5" src="https://github.com/user-attachments/assets/3991a381-cb16-4313-8464-f57bc507298e" />
+
+If you're "18 or above", no further information will be needed. If you're "Below 18", it will ask for a Mobile Number (with only the Indian calling code available), and the verification is done through OTP.
+
+<img width="765" height="446" alt="IND 6" src="https://github.com/user-attachments/assets/500fce64-275f-4da3-87cf-9f26e80f8ef3" />
+
+You may see "Information" pop-ups in the lobby
+
+<img width="547" height="297" alt="IND 8" src="https://github.com/user-attachments/assets/6be25d0a-f324-46ca-80aa-e3ab557a583d" />
+
+(or "Free Fire India" pop-ups if you're using the [Free Fire India](https://play.google.com/store/apps/details?id=com.garena.game.ffi) client)
+
+<img width="548" height="297" alt="IND 3" src="https://github.com/user-attachments/assets/3a918705-8fdf-40ab-8582-f48469b1a1a8" />
+
+and during matchmaking.
+
+<img width="1600" height="304" alt="IND 4" src="https://github.com/user-attachments/assets/e7242a9a-8348-4674-8ec7-be69e1ac568e" />
+
+You may get Indian country-specific events. The store is similar to the Singapore server. Avatars, Characters, and Pets are available for Gold. Users of this server can't access the [Free Fire Advance](https://ff-advance.ff.garena.com) server.
+
+<img width="558" height="419" alt="NA 4" src="https://github.com/user-attachments/assets/409780fc-e59b-46a3-84ad-f58a03bbab01" />
 
 <img width="1600" height="720" alt="IND 2" src="https://github.com/user-attachments/assets/1fd15977-5e4f-46b8-b67a-5be45ee9261d" />
 
@@ -114,7 +136,9 @@ The Pakistan server is specifically made for Pakistani players. You may get Paki
 
 <img width="183" height="92" alt="BD 1" src="https://github.com/user-attachments/assets/48f4d685-884f-4760-8964-0317daee0d8b" />
 
-The Bangladesh server might seem to be a country-specific server by its name, but it actually contains a total of 2 countries, including Bangladesh. You may see "Information" pop-ups in the lobby. <img width="548" height="297" alt="BD 3" src="https://github.com/user-attachments/assets/0cf6fa52-307b-42cb-8184-564df31bca8d" />
+The Bangladesh server might seem to be a country-specific server by its name, but it actually contains a total of 2 countries, including Bangladesh. You may see "Information" pop-ups in the lobby.
+
+<img width="548" height="297" alt="BD 3" src="https://github.com/user-attachments/assets/0cf6fa52-307b-42cb-8184-564df31bca8d" />
 
 You may get region-specific events. The store is similar to the Singapore server. Avatars, Characters, and Pets are available for Gold. Offline Play is available.
 
@@ -151,14 +175,23 @@ The Thailand server might seem to be a country-specific server by its name, but 
 
 <img width="167" height="82" alt="VN 1" src="https://github.com/user-attachments/assets/9e96ef0c-446e-480b-91ab-82217e33e726" />
 
-The Vietnam server is another strict country-specific server like the India server, and may require age verification. Unlike the India server, it launches a website in an iframe window inside the game and asks for Full Name, DOB, and Mobile Phone Number (with only the Vietnamese calling code available), and the verification is done through OTP. <img width="994" height="690" alt="VN 3" src="https://github.com/user-attachments/assets/faf403da-e718-4112-aaf9-af95ed49c4b2" />
+The Vietnam server is another strict country-specific server like the India server, and may require age verification. Unlike the India server, it launches a website in an iframe window inside the game and asks for Full Name, DOB, and Mobile Phone Number (with only the Vietnamese calling code available), and the verification is done through OTP. 
+
+<img width="994" height="690" alt="VN 3" src="https://github.com/user-attachments/assets/faf403da-e718-4112-aaf9-af95ed49c4b2" />
+
 <img width="994" height="690" alt="VN 4" src="https://github.com/user-attachments/assets/5ee3ac35-e794-4275-bdd3-80d68c7cb856" />
+
 <img width="994" height="690" alt="VN 5" src="https://github.com/user-attachments/assets/3a64b0af-9eaf-434d-ac24-569659656289" />
+
 <img width="994" height="690" alt="VN 6" src="https://github.com/user-attachments/assets/3e505e5d-4373-442c-910f-0a43bf4b621b" />
 
-It has a separate client too, which is [Free Fire VN by THIEN BINH SOFTWARE SERVICE COMPANY LIMITED](https://play.google.com/store/apps/details?id=com.garena.ffvn), which is based on [Free Fire by GARENA INTERNATIONAL I](https://play.google.com/store/apps/details?id=com.dts.freefireth) and claims to be a merged build of [Free Fire by GARENA INTERNATIONAL I](https://play.google.com/store/apps/details?id=com.dts.freefireth) and [Free Fire MAX by GARENA INTERNATIONAL I](https://play.google.com/store/apps/details?id=com.dts.freefiremax). Unlike [Free Fire India by Garena International III](https://play.google.com/store/apps/details?id=com.garena.game.ffi), you can even log in to regional server accounts other than a Vietnam server account in this client, which is why this client has no specialties. You'll see "18+" (18+ years old) badges in the lobby <img width="167" height="72" alt="VN 7" src="https://github.com/user-attachments/assets/f1e1e414-c820-4d2b-883a-a8b58650227a" />
+It has a separate client too, which is [Free Fire VN by THIEN BINH SOFTWARE SERVICE COMPANY LIMITED](https://play.google.com/store/apps/details?id=com.garena.ffvn), which is based on [Free Fire by GARENA INTERNATIONAL I](https://play.google.com/store/apps/details?id=com.dts.freefireth) and claims to be a merged build of [Free Fire by GARENA INTERNATIONAL I](https://play.google.com/store/apps/details?id=com.dts.freefireth) and [Free Fire MAX by GARENA INTERNATIONAL I](https://play.google.com/store/apps/details?id=com.dts.freefiremax). Unlike [Free Fire India by Garena International III](https://play.google.com/store/apps/details?id=com.garena.game.ffi), you can even log in to regional server accounts other than a Vietnam server account in this client, which is why this client has no specialties. You'll see "18+" (18+ years old) badges in the lobby
 
-and during matchmaking. <img width="71" height="47" alt="VN 8" src="https://github.com/user-attachments/assets/181a7f69-31d4-4f10-b9c3-199202aa67c9" />
+<img width="167" height="72" alt="VN 7" src="https://github.com/user-attachments/assets/f1e1e414-c820-4d2b-883a-a8b58650227a" />
+
+and during matchmaking.
+
+<img width="71" height="47" alt="VN 8" src="https://github.com/user-attachments/assets/181a7f69-31d4-4f10-b9c3-199202aa67c9" />
 
 You may get Vietnamese country-specific events. The store is different from the Singapore server. Bundles, Headwear, Topwear, Bottomwear, Emotes, Backpack Skins, Loot Box Skins, Skyboard Skins, Parachute Skins, Vehicle Skins, Weapon Loot Crates, Weapon Skins, Characters, and Pets are available for Gold.
 
@@ -168,20 +201,35 @@ You may get Vietnamese country-specific events. The store is different from the 
 
 <img width="180" height="88" alt="BR 1" src="https://github.com/user-attachments/assets/18a98be4-bd2c-497a-86e4-1a6fadeafc55" />
 
-The Brazil server is another strict country-specific server like the India server, and may require age verification. Unlike the India server and similar to the Vietnam server, it launches a website in an iframe window inside the game and asks for your DOB and CPF number if you are using a Brazilian IP. <img width="994" height="690" alt="BR 5" src="https://github.com/user-attachments/assets/5d3ae909-22da-4fe3-bb26-e42ffb689d66" />
+The Brazil server is another strict country-specific server like the India server, and may require age verification. Unlike the India server and similar to the Vietnam server, it launches a website in an iframe window inside the game and asks for your DOB and CPF number if you are using a Brazilian IP.
+
+<img width="994" height="690" alt="BR 5" src="https://github.com/user-attachments/assets/5d3ae909-22da-4fe3-bb26-e42ffb689d66" />
+
 <img width="994" height="690" alt="BR 6" src="https://github.com/user-attachments/assets/2f6390c5-3965-4e8b-a0b7-cd2fe5f66712" />
 
-If you aren't using a Brazilian IP (e.g., a Vietnamese IP), it will show you two options: <img width="994" height="690" alt="BR 3" src="https://github.com/user-attachments/assets/5a1bc6b4-51dc-4779-886a-d6feb6f08f95" />
+If you aren't using a Brazilian IP (e.g., a Vietnamese IP), it will show you two options:
+
+<img width="994" height="690" alt="BR 3" src="https://github.com/user-attachments/assets/5a1bc6b4-51dc-4779-886a-d6feb6f08f95" />
+
 <img width="994" height="690" alt="BR 4" src="https://github.com/user-attachments/assets/1da9414e-737e-465f-8db1-074ac2d0e2f2" />
 
-either enter your CPF and DOB if you have a CPF number, or just enter your DOB if you don't. <img width="994" height="596" alt="BR 7" src="https://github.com/user-attachments/assets/e14bdf13-0956-4fb9-b1bf-e272934c930d" />
+either enter your CPF and DOB if you have a CPF number, or just enter your DOB if you don't.
+
+<img width="994" height="596" alt="BR 7" src="https://github.com/user-attachments/assets/e14bdf13-0956-4fb9-b1bf-e272934c930d" />
+
 <img width="994" height="556" alt="BR 8" src="https://github.com/user-attachments/assets/a7898cf5-aa63-4b6a-aa38-c89c92630627" />
 
-The "Luck Royale" we know is called "Deluxe Menu" on this server, <img width="174" height="50" alt="BR 9" src="https://github.com/user-attachments/assets/bb0aa0e2-600d-4b71-bb41-851dc1b4fcff" />
+The "Luck Royale" we know is called "Deluxe Menu" on this server,
 
-featuring a completely separate style and system from "Luck Royale". <img width="1600" height="720" alt="BR 10" src="https://github.com/user-attachments/assets/ccff9970-be81-4cbc-94d7-39e17e13b653" />
+<img width="174" height="50" alt="BR 9" src="https://github.com/user-attachments/assets/bb0aa0e2-600d-4b71-bb41-851dc1b4fcff" />
 
-You'll see "16" (16 years old) badges in the lobby. <img width="168" height="73" alt="BR 11" src="https://github.com/user-attachments/assets/ef6d2af5-a882-414a-af50-cd0b83b4db5a" />
+featuring a completely separate style and system from "Luck Royale".
+
+<img width="1600" height="720" alt="BR 10" src="https://github.com/user-attachments/assets/ccff9970-be81-4cbc-94d7-39e17e13b653" />
+
+You'll see "16" (16 years old) badges in the lobby.
+
+<img width="168" height="73" alt="BR 11" src="https://github.com/user-attachments/assets/ef6d2af5-a882-414a-af50-cd0b83b4db5a" />
 
 You may get Brazilian country-specific events. The store is different from the Singapore server. Topwear, Characters, and Pets are available for Gold.
 
@@ -199,7 +247,9 @@ The Indonesia server is specifically made for Indonesian players. You may get In
 
 <img width="167" height="82" alt="ME 1" src="https://github.com/user-attachments/assets/02e16e56-2b51-43f0-b189-a0d1ee88e0a5" />
 
-Shortly known as the "Middle East" server, the Middle East & Africa server is the largest server of Garena Free Fire by supported countries and contains a total of 69 countries. This server includes a special "Others" option for country selection alongside "Region Unlocated", which is available on most servers. This is the only server that doesn't contain the "Daily Special" option in the store. <img width="697" height="641" alt="ME 3" src="https://github.com/user-attachments/assets/4bd64e99-cee1-4c9d-881c-0f46b8b7f8cb" />
+Shortly known as the "Middle East" server, the Middle East & Africa server is the largest server of Garena Free Fire by supported countries and contains a total of 69 countries. This server includes a special "Others" option for country selection alongside "Region Unlocated", which is available on most servers. This is the only server that doesn't contain the "Daily Special" option in the store.
+
+<img width="697" height="641" alt="ME 3" src="https://github.com/user-attachments/assets/4bd64e99-cee1-4c9d-881c-0f46b8b7f8cb" />
 
 You may get region-specific events. The store is different from the Singapore server. Characters and Pets are available for Gold. Offline Play is available.
 
@@ -283,9 +333,13 @@ You may get region-specific events. The store is different from the Singapore se
 
 <img width="167" height="82" alt="NA 1" src="https://github.com/user-attachments/assets/cd4228b4-d4e1-4cd3-85a1-f7d322b0c1d7" />
 
-The North America server has a different server-side backend similar to the India server, which is why it requires a client restart if you're switching from a server powered by the main server-side backend, <img width="1600" height="424" alt="NA 3" src="https://github.com/user-attachments/assets/728eb15b-da04-4288-a5a8-059ff518fef1" />
+The North America server has a different server-side backend similar to the India server, which is why it requires a client restart if you're switching from a server powered by the main server-side backend,
 
-although it doesn't have a separate client like the India server. This server contains a total of 3 countries, although players from nearby countries (such as Canada) also get connected to this server. You may get region-specific events. The store is similar to the Singapore server. Avatars, Characters, and Pets are available for Gold. Users of this server can't access the [Free Fire Advance](https://ff-advance.ff.garena.com) server. <img width="558" height="419" alt="NA 4" src="https://github.com/user-attachments/assets/409780fc-e59b-46a3-84ad-f58a03bbab01" />
+<img width="1600" height="424" alt="NA 3" src="https://github.com/user-attachments/assets/728eb15b-da04-4288-a5a8-059ff518fef1" />
+
+although it doesn't have a separate client like the India server. This server contains a total of 3 countries, although players from nearby countries (such as Canada) also get connected to this server. You may get region-specific events. The store is similar to the Singapore server. Avatars, Characters, and Pets are available for Gold. Users of this server can't access the [Free Fire Advance](https://ff-advance.ff.garena.com) server.
+
+<img width="558" height="419" alt="NA 4" src="https://github.com/user-attachments/assets/409780fc-e59b-46a3-84ad-f58a03bbab01" />
 
 > [!TIP]+ Countries currently listed in this server are
 > 1. United States
@@ -449,7 +503,9 @@ A table of my UIDs is given below so you can verify that I have accounts on the 
 
 ## The Advance Server
 
-The Advance server has a totally different server-side backend and requires a special client (i.e., [Free Fire Advance](https://ff-advance.ff.garena.com)) to access it. First, you have to check if the official website for [Free Fire Advance](https://ff-advance.ff.garena.com) is active, then log into it using your Facebook or Google account and enter your email address. After that, you'll receive an activation code to access the Advance server in-app along with a "Download Apk" button. After downloading, installing, and launching the app, you need to enter the activation code to play and test the Advance Server. <img width="649" height="381" alt="FFAdv" src="https://github.com/user-attachments/assets/50ff2726-fc1f-433a-a3a7-428ca847c7c0" />
+The Advance server has a totally different server-side backend and requires a special client (i.e., [Free Fire Advance](https://ff-advance.ff.garena.com)) to access it. First, you have to check if the official website for [Free Fire Advance](https://ff-advance.ff.garena.com) is active, then log into it using your Facebook or Google account and enter your email address. After that, you'll receive an activation code to access the Advance server in-app along with a "Download Apk" button. After downloading, installing, and launching the app, you need to enter the activation code to play and test the Advance Server.
+
+<img width="649" height="381" alt="FFAdv" src="https://github.com/user-attachments/assets/50ff2726-fc1f-433a-a3a7-428ca847c7c0" />
 
 ## The Difference Between Advance and Regional Servers
 
@@ -457,9 +513,13 @@ The Advance server is specifically made for a limited number of players who want
 
 # Server Selection Option
 
-Normally, we don't get any option to select the regional server ourselves, but it was still captured while playing on [Chikii](https://play.google.com/store/apps/details?id=com.chikii.game), a cloud gaming app. [Chikii](https://play.google.com/store/apps/details?id=com.chikii.game) uses a Singapore-based server, <img width="720" height="859" alt="Chikii 2" src="https://github.com/user-attachments/assets/0ac889c8-379c-4fe2-94cb-b0e6f96a56c0" />
+Normally, we don't get any option to select the regional server ourselves, but it was still captured while playing on [Chikii](https://play.google.com/store/apps/details?id=com.chikii.game), a cloud gaming app. [Chikii](https://play.google.com/store/apps/details?id=com.chikii.game) uses a Singapore-based server,
 
-and we're supposed to get connected directly to the **Singapore** server rather than getting options to select **Singapore**, **North America**, **Pakistan**, or **Bangladesh**. <img width="764" height="448" alt="Chikii 1" src="https://github.com/user-attachments/assets/da0d67f2-5288-4108-8432-79cc530f2fbe" />
+<img width="720" height="859" alt="Chikii 2" src="https://github.com/user-attachments/assets/0ac889c8-379c-4fe2-94cb-b0e6f96a56c0" />
+
+and we're supposed to get connected directly to the **Singapore** server rather than getting options to select **Singapore**, **North America**, **Pakistan**, or **Bangladesh**.
+
+<img width="764" height="448" alt="Chikii 1" src="https://github.com/user-attachments/assets/da0d67f2-5288-4108-8432-79cc530f2fbe" />
 
 The reason is still unknown.
 
