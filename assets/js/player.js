@@ -148,19 +148,22 @@
     });
   }
 
-  // Try each image address in turn; hide the image if none of them load
+  // Try each image address in turn. The image stays hidden until one has really loaded.
   function setImage(img, urls, done) {
     const list = urls.filter(Boolean);
     const key = list.join(" ");
     if (img.dataset.key === key) return;
     img.dataset.key = key;
+    img.classList.add("is-hidden");
+    img.removeAttribute("src");
     let i = 0;
     const next = () => {
-      img.classList.toggle("is-hidden", i >= list.length);
       if (i < list.length) img.src = list[i++];
+      else img.classList.add("is-hidden");
       if (done) done();
     };
-    img.onerror = next;
+    img.onload = () => { img.classList.remove("is-hidden"); if (done) done(); };
+    img.onerror = () => { img.classList.add("is-hidden"); next(); };
     next();
   }
 
@@ -198,23 +201,31 @@
 
     const games = (d.activities || []).filter((a) => a.type === 0);
     const game = games.find((a) => a.assets && a.assets.large_image) || games[0];
+    const spotify = d.listening_to_spotify && d.spotify;
+    const artist = spotify ? (spotify.artist || "").replace(/;/g, ",") : "";
     const main = $("dc-activity-main");
-    main.textContent = game ? "Playing " : "No game right now";
-    if (game) {
+    main.textContent = game ? "Playing " : spotify ? "Listening to " : "No game right now";
+    if (game || spotify) {
       const name = document.createElement("strong");
-      name.textContent = game.name;
+      name.textContent = game ? game.name : spotify.song;
       main.appendChild(name);
     }
-    $("dc-activity-sub").textContent = game ? [game.details, game.state].filter(Boolean).join(" · ") : "";
+    $("dc-activity-sub").textContent = game
+      ? [game.details, game.state].filter(Boolean).join(" · ")
+      : spotify && artist ? "by " + artist : "";
+    // A game keeps the main lines, so music gets its own line underneath
+    $("dc-music-wrap").classList.toggle("is-hidden", !(game && spotify));
+    $("dc-music").textContent = game && spotify ? "♫ " + [spotify.song, artist].filter(Boolean).join(" · ") : "";
 
     // Game art, else the game's app icon (dcdn.dstn.to is a third-party lookup), else nothing
     const id = game && game.application_id;
     const art = $("dc-asset");
     const gamepad = () => $("dc-asset-fallback").classList.toggle("is-hidden", !(game && art.classList.contains("is-hidden")));
+    art.alt = game ? "Game icon" : "Album cover";
     setImage(art, game ? [
       assetUrl(id, game.assets && game.assets.large_image),
       id && `https://dcdn.dstn.to/app-icons/${id}.png?size=128`,
-    ] : [], gamepad);
+    ] : [spotify && spotify.album_art_url], gamepad);
     gamepad();
     syncLayout();
   }
