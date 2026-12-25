@@ -1,5 +1,5 @@
 ---
-date: ''
+date: '2026-12-25T18:36:00+05:30'
 title: 'Garena Free Fire Regional Servers'
 draft: true
 tags: ["Garena Free Fire", "Regional Servers", "Gaming"]
@@ -185,13 +185,7 @@ The Vietnam server is another strict country-specific server like the India serv
 
 <img width="994" height="690" alt="VN 6" src="https://github.com/user-attachments/assets/3e505e5d-4373-442c-910f-0a43bf4b621b" />
 
-It has a separate client too, which is [Free Fire VN by THIEN BINH SOFTWARE SERVICE COMPANY LIMITED](https://play.google.com/store/apps/details?id=com.garena.ffvn), which is based on [Free Fire by GARENA INTERNATIONAL I](https://play.google.com/store/apps/details?id=com.dts.freefireth) and claims to be a merged build of [Free Fire by GARENA INTERNATIONAL I](https://play.google.com/store/apps/details?id=com.dts.freefireth) and [Free Fire MAX by GARENA INTERNATIONAL I](https://play.google.com/store/apps/details?id=com.dts.freefiremax). Unlike [Free Fire India by Garena International III](https://play.google.com/store/apps/details?id=com.garena.game.ffi), you can even log in to regional server accounts other than a Vietnam server account in this client, which is why this client has no specialties. You'll see "18+" (18+ years old) badges in the lobby
-
-<img width="167" height="72" alt="VN 7" src="https://github.com/user-attachments/assets/f1e1e414-c820-4d2b-883a-a8b58650227a" />
-
-and during matchmaking.
-
-<img width="71" height="47" alt="VN 8" src="https://github.com/user-attachments/assets/181a7f69-31d4-4f10-b9c3-199202aa67c9" />
+It has a separate client too, which is [Free Fire VN by THIEN BINH SOFTWARE SERVICE COMPANY LIMITED](https://play.google.com/store/apps/details?id=com.garena.ffvn), which is based on [Free Fire by GARENA INTERNATIONAL I](https://play.google.com/store/apps/details?id=com.dts.freefireth) and claims to be a merged build of [Free Fire by GARENA INTERNATIONAL I](https://play.google.com/store/apps/details?id=com.dts.freefireth) and [Free Fire MAX by GARENA INTERNATIONAL I](https://play.google.com/store/apps/details?id=com.dts.freefiremax). Unlike [Free Fire India by Garena International III](https://play.google.com/store/apps/details?id=com.garena.game.ffi), you can even log in to regional server accounts other than a Vietnam server account in this client, which is why this client has no specialties. You'll see "18+" (18+ years old) badges in the lobby <img width="167" height="72" alt="VN 7" src="https://github.com/user-attachments/assets/f1e1e414-c820-4d2b-883a-a8b58650227a" /> and during matchmaking <img width="71" height="47" alt="VN 8" src="https://github.com/user-attachments/assets/181a7f69-31d4-4f10-b9c3-199202aa67c9" />.
 
 You may get Vietnamese country-specific events. The store is different from the Singapore server. Bundles, Headwear, Topwear, Bottomwear, Emotes, Backpack Skins, Loot Box Skins, Skyboard Skins, Parachute Skins, Vehicle Skins, Weapon Loot Crates, Weapon Skins, Characters, and Pets are available for Gold.
 
@@ -227,9 +221,7 @@ featuring a completely separate style and system from "Luck Royale".
 
 <img width="1600" height="720" alt="BR 10" src="https://github.com/user-attachments/assets/ccff9970-be81-4cbc-94d7-39e17e13b653" />
 
-You'll see "16" (16 years old) badges in the lobby.
-
-<img width="168" height="73" alt="BR 11" src="https://github.com/user-attachments/assets/ef6d2af5-a882-414a-af50-cd0b83b4db5a" />
+You'll see "16" (16 years old) badges in the lobby <img width="168" height="73" alt="BR 11" src="https://github.com/user-attachments/assets/ef6d2af5-a882-414a-af50-cd0b83b4db5a" />.
 
 You may get Brazilian country-specific events. The store is different from the Singapore server. Topwear, Characters, and Pets are available for Gold.
 
