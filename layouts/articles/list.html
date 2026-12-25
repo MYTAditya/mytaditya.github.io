@@ -13,7 +13,6 @@
       {{ range .Pages.ByDate.Reverse }}
         {{ partial "post-card.html" (dict "page" . "limit" 0) }}
       {{ end }}
-      <br>
     </div>
 
     <div class="tags-back" style="display: grid; place-items: center">
