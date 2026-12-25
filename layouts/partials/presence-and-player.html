@@ -27,6 +27,10 @@
       <div class="player-marquee">
         <div id="dc-activity-sub" class="discord-activity-sub"></div>
       </div>
+      <!-- Spotify line, used when a game and music are both active -->
+      <div id="dc-music-wrap" class="player-marquee is-hidden">
+        <div id="dc-music" class="discord-activity-sub"></div>
+      </div>
     </div>
 
     <img id="dc-asset" alt="Activity icon" class="discord-asset is-hidden" />
@@ -452,7 +456,7 @@
   height: 14px;
   border: 0;
 }
-/* The DND minus is a real hole in the dot */
+  
 .discord-dot.is-dnd {
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill-rule='evenodd' d='M7 0a7 7 0 1 1 0 14A7 7 0 0 1 7 0zM3.8 5.6a1.4 1.4 0 0 0 0 2.8h6.4a1.4 1.4 0 0 0 0-2.8z'/%3E%3C/svg%3E") center / 100% no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill-rule='evenodd' d='M7 0a7 7 0 1 1 0 14A7 7 0 0 1 7 0zM3.8 5.6a1.4 1.4 0 0 0 0 2.8h6.4a1.4 1.4 0 0 0 0-2.8z'/%3E%3C/svg%3E") center / 100% no-repeat;
