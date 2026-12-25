@@ -23,6 +23,15 @@ theme = "mana"
   [params.avatar.about]
     assetPath = "images/logo.png"
 	
+[params.discord]
+  userId = "808184827177336832"
+
+[params.music]
+  url = "https://soundcloud.com/kordhell/murder-in-my-mind"
+  title = "MURDER IN MY MIND"
+  artist = "KORDHELL"
+  cover = "https://i1.sndcdn.com/artworks-24UT7UzWHbeNAya7-4R911Q-t500x500.jpg"
+
 [params.social]
   youtube = "https://www.youtube.com/c/MasteredYTAditya"
   discord = "https://discord.com/users/808184827177336832"
