@@ -201,7 +201,16 @@
 
     const games = (d.activities || []).filter((a) => a.type === 0);
     const game = games.find((a) => a.assets && a.assets.large_image) || games[0];
-    const spotify = d.listening_to_spotify && d.spotify;
+    // Use Lanyard's Spotify field, or else a "Listening" entry in the activity list
+    const listening = (d.activities || []).find((a) => a.type === 2);
+    const image = listening && listening.assets && listening.assets.large_image;
+    const spotify = (d.listening_to_spotify && d.spotify) || (listening && {
+      song: listening.details || listening.name,
+      artist: listening.state,
+      album_art_url: image && image.startsWith("spotify:")
+        ? `https://i.scdn.co/image/${image.slice(8)}`
+        : assetUrl(listening.application_id, image),
+    });
     const artist = spotify ? (spotify.artist || "").replace(/;/g, ",") : "";
     const main = $("dc-activity-main");
     main.textContent = game ? "Playing " : spotify ? "Listening to " : "No game right now";
