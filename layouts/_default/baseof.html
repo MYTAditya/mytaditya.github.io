@@ -28,9 +28,19 @@
     {{ partial "scroll-to-top.html" . }}
 
     <!-- Persistent audio: outside <main>, so it is never removed or moved on navigation -->
+    {{ $music := site.Params.music | default dict }}
+    {{ $cover := $music.cover | default "" }}
+    {{ if and $cover (not (hasPrefix $cover "http")) }}{{ $cover = relURL (strings.TrimPrefix "/" $cover) }}{{ end }}
+    <div id="player-config" hidden
+      data-discord="{{ with site.Params.discord }}{{ .userid }}{{ end }}"
+      data-music="{{ $music.url }}"
+      data-cover="{{ $cover }}"
+      data-logo="{{ "images/logo.png" | relURL }}"></div>
+    {{ with $music.url }}
     <iframe id="sc-widget" title="SoundCloud player" width="1" height="1" tabindex="-1"
       style="position:fixed;left:-9999px;opacity:0;pointer-events:none;" allow="autoplay"
-      src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fkordhell%2Fmurder-in-my-mind&auto_play=false&show_artwork=false"></iframe>
+      src="{{ printf "https://w.soundcloud.com/player/?url=%s&auto_play=false&show_artwork=false" (urlquery .) | safeURL }}"></iframe>
+    {{ end }}
 
     {{ partial "head/js.html" . }}
     <script src="https://w.soundcloud.com/player/api.js" defer></script>
