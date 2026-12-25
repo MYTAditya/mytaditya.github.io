@@ -213,7 +213,7 @@
     });
     const artist = spotify ? (spotify.artist || "").replace(/;/g, ",") : "";
     const main = $("dc-activity-main");
-    main.textContent = game ? "Playing " : spotify ? "Listening to " : "No game right now";
+    main.textContent = game ? "Playing " : spotify ? "Listening to " : "Active in Discord";
     if (game || spotify) {
       const name = document.createElement("strong");
       name.textContent = game ? game.name : spotify.song;
