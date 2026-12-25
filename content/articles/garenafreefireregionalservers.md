@@ -1,7 +1,7 @@
 ---
-date: '2026-12-25T18:36:00+05:30'
+date: '2026-12-25T19:40:00+05:30'
 title: 'Garena Free Fire Regional Servers'
-draft: true
+draft: false
 tags: ["Garena Free Fire", "Regional Servers", "Gaming"]
 image: "https://img.youtube.com/vi/YWwxXOEX_4U/0.jpg"
 ---
@@ -51,7 +51,7 @@ Before I talk about all the servers, I want to cover the types of regions, altho
 
 ## Singapore
 
-<img width="167" height="88" alt="SG 1" src="https://github.com/user-attachments/assets/3607f263-0b09-473d-a2ee-f65a0feb5a12" />
+<img width="167" height="88" alt="SG 1" src="https://github.com/user-attachments/assets/3607f263-0b09-473d-a2ee-f65a0feb5a12" class="center-img" />
 
 [Garena](https://www.garena.sg) (or [Sea Limited](https://www.sea.com)) is a Singapore-based company, which is why the Singapore server, alongside a few other specific servers, may drop some events earlier than others. This server might seem to be a country-specific server by its name, but it actually contains a total of 16 countries, including Singapore. This is the third-largest server of Garena Free Fire by supported countries. You may get region-specific events. Avatars, Characters, and Pets are available for Gold. Platform Avatar is available. Offline Play is available.
 
@@ -80,7 +80,7 @@ Before I talk about all the servers, I want to cover the types of regions, altho
 
 ## India
 
-<img width="167" height="81" alt="IND 1" src="https://github.com/user-attachments/assets/8323e999-58f8-4e31-8ebc-eba1a2a644f4" />
+<img width="167" height="81" alt="IND 1" src="https://github.com/user-attachments/assets/8323e999-58f8-4e31-8ebc-eba1a2a644f4" class="center-img" />
 
 The India server is a strict server and has a special separate client from [Free Fire by GARENA INTERNATIONAL I](https://play.google.com/store/apps/details?id=com.dts.freefireth), which is [Free Fire India by Garena International III](https://play.google.com/store/apps/details?id=com.garena.game.ffi); however, its client-side backend is similar to [Free Fire by GARENA INTERNATIONAL I](https://play.google.com/store/apps/details?id=com.dts.freefireth). With an Indian IP, you can log in either to [Free Fire MAX by GARENA INTERNATIONAL I](https://play.google.com/store/apps/details?id=com.dts.freefiremax) or [Free Fire India by Garena International III](https://play.google.com/store/apps/details?id=com.garena.game.ffi), because [**Free Fire** by GARENA INTERNATIONAL I **is banned in India**](https://en.wikipedia.org/wiki/Free_Fire_(video_game)#:~:text=On%2014%20February%202022%2C%20the%20India's,Act%2C%20Constitution%20of%20India.).
 
@@ -126,7 +126,7 @@ You may get Indian country-specific events. The store is similar to the Singapor
 
 ## Pakistan
 
-<img width="167" height="80" alt="PK 1" src="https://github.com/user-attachments/assets/ace4ed66-b370-476e-b1aa-340d9121925e" />
+<img width="167" height="80" alt="PK 1" src="https://github.com/user-attachments/assets/ace4ed66-b370-476e-b1aa-340d9121925e" class="center-img" />
 
 The Pakistan server is specifically made for Pakistani players. You may get Pakistani country-specific events. The store is similar to the Singapore server. Avatars, Characters, and Pets are available for Gold. Offline Play is available.
 
@@ -134,7 +134,7 @@ The Pakistan server is specifically made for Pakistani players. You may get Paki
 
 ## Bangladesh
 
-<img width="183" height="92" alt="BD 1" src="https://github.com/user-attachments/assets/48f4d685-884f-4760-8964-0317daee0d8b" />
+<img width="183" height="92" alt="BD 1" src="https://github.com/user-attachments/assets/48f4d685-884f-4760-8964-0317daee0d8b" class="center-img" />
 
 The Bangladesh server might seem to be a country-specific server by its name, but it actually contains a total of 2 countries, including Bangladesh. You may see "Information" pop-ups in the lobby.
 
@@ -150,7 +150,7 @@ You may get region-specific events. The store is similar to the Singapore server
 
 ## Taiwan
 
-<img width="167" height="83" alt="TW 1" src="https://github.com/user-attachments/assets/409219b8-3547-425b-a71b-fa47662d1d9f" />
+<img width="167" height="83" alt="TW 1" src="https://github.com/user-attachments/assets/409219b8-3547-425b-a71b-fa47662d1d9f" class="center-img" />
 
 The Taiwan server is one of those servers where you can get a bunch of freebies and/or rewards with simple tasks (e.g., daily login, etc.) and may get access to events earlier than other servers. New events and bundles are dropped frequently. This server is available not only for Taiwanese players, but also for Japanese, Hong Kong, and other nearby players, although it's a country-specific server. You may get Taiwanese country-specific events. The store is different from the Singapore server. Bundles, Headwear, Glasses, Topwear, Bottomwear, Footwear, Backpack Skins, Loot Box Skins, Skyboard Skins, Parachute Skins, Vehicle Skins, Avatars, Lobby Music, Weapon Skins, and Characters are available for Gold. Platform Avatar is available. Offline Play is available.
 
@@ -161,7 +161,7 @@ The Taiwan server is one of those servers where you can get a bunch of freebies 
 
 ## Thailand
 
-<img width="183" height="93" alt="TH 1" src="https://github.com/user-attachments/assets/43e5e0b4-95b8-4df1-8ca2-074a79a8a26f" />
+<img width="183" height="93" alt="TH 1" src="https://github.com/user-attachments/assets/43e5e0b4-95b8-4df1-8ca2-074a79a8a26f" class="center-img" />
 
 The Thailand server might seem to be a country-specific server by its name, but it actually contains a total of 2 countries, including Thailand. This is one of those servers where you can get rewards with simple tasks and may get access to events earlier than other servers. You may get region-specific events. The store is different from the Singapore server. Headwear, Topwear, Bottomwear, Footwear, Loot Box Skins, Skyboard Skins, Parachute Skins, Vehicle Skins, and Characters are available for Gold. Platform Avatar is available. Offline Play is available.
 
@@ -173,7 +173,7 @@ The Thailand server might seem to be a country-specific server by its name, but 
 
 ## Vietnam
 
-<img width="167" height="82" alt="VN 1" src="https://github.com/user-attachments/assets/9e96ef0c-446e-480b-91ab-82217e33e726" />
+<img width="167" height="82" alt="VN 1" src="https://github.com/user-attachments/assets/9e96ef0c-446e-480b-91ab-82217e33e726" class="center-img" />
 
 The Vietnam server is another strict country-specific server like the India server, and may require age verification. Unlike the India server, it launches a website in an iframe window inside the game and asks for Full Name, DOB, and Mobile Phone Number (with only the Vietnamese calling code available), and the verification is done through OTP. 
 
@@ -193,7 +193,7 @@ You may get Vietnamese country-specific events. The store is different from the 
 
 ## Brazil
 
-<img width="180" height="88" alt="BR 1" src="https://github.com/user-attachments/assets/18a98be4-bd2c-497a-86e4-1a6fadeafc55" />
+<img width="180" height="88" alt="BR 1" src="https://github.com/user-attachments/assets/18a98be4-bd2c-497a-86e4-1a6fadeafc55" class="center-img" />
 
 The Brazil server is another strict country-specific server like the India server, and may require age verification. Unlike the India server and similar to the Vietnam server, it launches a website in an iframe window inside the game and asks for your DOB and CPF number if you are using a Brazilian IP.
 
@@ -229,7 +229,7 @@ You may get Brazilian country-specific events. The store is different from the S
 
 ## Indonesia
 
-<img width="167" height="88" alt="ID 1" src="https://github.com/user-attachments/assets/284d66ba-6017-44c8-8d5b-00250fe88065" />
+<img width="167" height="88" alt="ID 1" src="https://github.com/user-attachments/assets/284d66ba-6017-44c8-8d5b-00250fe88065" class="center-img" />
 
 The Indonesia server is specifically made for Indonesian players. You may get Indonesian country-specific events. The store is different from the Singapore server. A few Headwear, Topwear, Bottomwear, Parachute Skins, Avatars, Weapon Skins, Characters, and Pets are available for Gold. Platform Avatar is available.
 
@@ -237,7 +237,7 @@ The Indonesia server is specifically made for Indonesian players. You may get In
 
 ## Middle East & Africa
 
-<img width="167" height="82" alt="ME 1" src="https://github.com/user-attachments/assets/02e16e56-2b51-43f0-b189-a0d1ee88e0a5" />
+<img width="167" height="82" alt="ME 1" src="https://github.com/user-attachments/assets/02e16e56-2b51-43f0-b189-a0d1ee88e0a5" class="center-img" />
 
 Shortly known as the "Middle East" server, the Middle East & Africa server is the largest server of Garena Free Fire by supported countries and contains a total of 69 countries. This server includes a special "Others" option for country selection alongside "Region Unlocated", which is available on most servers. This is the only server that doesn't contain the "Daily Special" option in the store.
 
@@ -323,7 +323,7 @@ You may get region-specific events. The store is different from the Singapore se
 
 ## North America
 
-<img width="167" height="82" alt="NA 1" src="https://github.com/user-attachments/assets/cd4228b4-d4e1-4cd3-85a1-f7d322b0c1d7" />
+<img width="167" height="82" alt="NA 1" src="https://github.com/user-attachments/assets/cd4228b4-d4e1-4cd3-85a1-f7d322b0c1d7" class="center-img" />
 
 The North America server has a different server-side backend similar to the India server, which is why it requires a client restart if you're switching from a server powered by the main server-side backend,
 
@@ -342,7 +342,7 @@ although it doesn't have a separate client like the India server. This server co
 
 ## South America - Spanish
 
-<img width="167" height="89" alt="SAC 1" src="https://github.com/user-attachments/assets/941d5ea4-12b8-4c23-ac6c-aa9aa2a34e09" />
+<img width="167" height="89" alt="SAC 1" src="https://github.com/user-attachments/assets/941d5ea4-12b8-4c23-ac6c-aa9aa2a34e09" class="center-img" />
 
 Shortly known as the "South America" server, the South America - Spanish server contains a total of 6 countries. You may get region-specific events. The store is different from the Singapore server. A few Footwear, Weapon Skins, Characters, and Pets are available for Gold. Offline Play is available.
 
@@ -358,7 +358,7 @@ Shortly known as the "South America" server, the South America - Spanish server 
 
 ## Europe
 
-<img width="167" height="85" alt="EUROPE 1" src="https://github.com/user-attachments/assets/83e37755-a8b3-49c7-9a41-7e47fe8a7c93" />
+<img width="167" height="85" alt="EUROPE 1" src="https://github.com/user-attachments/assets/83e37755-a8b3-49c7-9a41-7e47fe8a7c93" class="center-img" />
 
 The Europe server is the second-largest server of Garena Free Fire by supported countries and contains a total of 32 countries. You may get region-specific events. The store is similar to the Singapore server. Avatars, Characters, and Pets are available for Gold. Offline Play is available.
 
@@ -404,7 +404,7 @@ The Europe server is the second-largest server of Garena Free Fire by supported 
 
 ## Latin America North
 
-<img width="167" height="83" alt="US 1" src="https://github.com/user-attachments/assets/f01f2895-e902-46d9-9a02-399cceef471f" />
+<img width="167" height="83" alt="US 1" src="https://github.com/user-attachments/assets/f01f2895-e902-46d9-9a02-399cceef471f" class="center-img" />
 
 Often misunderstood as the "United States" server, the Latin America North server contains a total of 10 countries, although players from nearby countries (such as Grenada) also get connected to this server. You may get region-specific events. The store is different from the Singapore server and similar to the South America - Spanish server. A few Footwear, Weapon Skins, Characters, and Pets are available for Gold.
 
@@ -424,7 +424,7 @@ Often misunderstood as the "United States" server, the Latin America North serve
 
 ## CIS
 
-<img width="167" height="95" alt="RU 1" src="https://github.com/user-attachments/assets/ead74cbb-e5fe-42ac-a255-70e1c4613eb7" />
+<img width="167" height="95" alt="RU 1" src="https://github.com/user-attachments/assets/ead74cbb-e5fe-42ac-a255-70e1c4613eb7" class="center-img" />
 
 The CIS server, also known as the "CIS Countries" server, is specifically for countries that are members of the Commonwealth of Independent States, although it's still not clear which exact countries are supported on this server. It only has one selectable location, which is "CIS Region", and doesn't even have the "Region Unlocated" option. You may get region-specific events. The store is similar to the Singapore server. Avatars, Characters, and Pets are available for Gold. Offline Play is available.
 
@@ -518,3 +518,10 @@ The reason is still unknown.
 # Conclusion
 
 This information is valid from today until [Garena](https://www.garena.sg) makes changes to specific servers. If any details provided in this article become outdated, I highly recommend contacting me about it via Email or Discord. Links are available in the "About" section of my website.
+
+<style>
+  .center-img {
+    display: block;
+    margin-inline: auto;
+  }
+</style>
