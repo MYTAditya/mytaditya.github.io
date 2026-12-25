@@ -1,10 +1,13 @@
+{{ $music := site.Params.music | default dict }}
+{{ $discord := site.Params.discord | default dict }}
 <div class="mana-widgets">
+  {{ if $discord.userid }}
   <!-- Discord Presence Card (hidden by default; shown only when not offline via Lanyard) -->
   <section class="discord-card" id="discord-presence" aria-label="Discord Activity" style="display: none;">
     <div class="discord-avatar-wrap">
       <img
         id="dc-avatar"
-        src="{{ "images/transparent-logo.png" | relURL }}"
+        src="{{ "images/logo.png" | relURL }}"
         alt="Discord avatar"
         class="discord-avatar"
       />
@@ -26,14 +29,16 @@
       </div>
     </div>
 
-    <img
-      id="dc-asset"
-      src="{{ "images/logo.png" | relURL }}"
-      alt="Activity icon"
-      class="discord-asset"
-    />
+    <img id="dc-asset" alt="Activity icon" class="discord-asset is-hidden" />
+    <svg id="dc-asset-fallback" class="discord-asset is-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Game">
+      <path d="M7 6h10a5 5 0 0 1 5 5.5l-.6 5a2.3 2.3 0 0 1-4 1.2L15 15H9l-2.4 2.7a2.3 2.3 0 0 1-4-1.2l-.6-5A5 5 0 0 1 7 6z" />
+      <path d="M8 9v4M6 11h4M15.5 10h.01M17.5 12h.01" />
+    </svg>
   </section>
+  {{ end }}
 
+  {{ if $music.url }}
   <!-- Single-Track SoundCloud Player -->
   <section class="mini-player" aria-label="Music player">
     <div class="player-top">
@@ -44,13 +49,14 @@
         </svg>
       </div>
       <div class="player-headings">
-        <!-- Put the music and the artist name below -->
         <div id="sc-title-wrap" class="player-marquee">
-          <div id="sc-title" class="player-title">MURDER IN MY MIND</div>
+          <div id="sc-title" class="player-title">{{ $music.title }}</div>
         </div>
+        {{ with $music.artist }}
         <div class="player-marquee">
-          <div id="sc-artist" class="player-artist">KORDHELL</div>
+          <div id="sc-artist" class="player-artist">{{ . }}</div>
         </div>
+        {{ end }}
       </div>
       <div class="player-controls">
         <button type="button" id="sc-prev" class="ctrl-btn" aria-label="Restart track">
@@ -85,9 +91,10 @@
         step="1"
         aria-label="Seek track"
       />
-      <span id="sc-duration">2:25</span>
+      <span id="sc-duration">0:00</span>
     </div>
   </section>
+  {{ end }}
 </div>
 
 <style>
@@ -429,13 +436,36 @@
   flex: 0 0 auto;
 }
 .discord-badge img { width: 14px; height: 14px; }
-.discord-dot.is-dnd::after {
-  content: "";
-  position: absolute;
-  left: 2px;
-  right: 2px;
-  top: 3.5px;
-  height: 2px;
-  background: #fff;
+/* Avatar with a transparent cut-out around the status dot */
+.discord-avatar {
+  display: block;
+  -webkit-mask: radial-gradient(circle at 39px 39px, transparent 9.5px, #000 10px);
+  mask: radial-gradient(circle at 39px 39px, transparent 9.5px, #000 10px);
+}
+.discord-avatar-wrap { width: 46px; height: 46px; }
+.discord-dot {
+  left: 32px;
+  top: 32px;
+  right: auto;
+  bottom: auto;
+  width: 14px;
+  height: 14px;
+  border: 0;
+}
+/* The DND minus is a real hole in the dot */
+.discord-dot.is-dnd {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill-rule='evenodd' d='M7 0a7 7 0 1 1 0 14A7 7 0 0 1 7 0zM3.8 5.6a1.4 1.4 0 0 0 0 2.8h6.4a1.4 1.4 0 0 0 0-2.8z'/%3E%3C/svg%3E") center / 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill-rule='evenodd' d='M7 0a7 7 0 1 1 0 14A7 7 0 0 1 7 0zM3.8 5.6a1.4 1.4 0 0 0 0 2.8h6.4a1.4 1.4 0 0 0 0-2.8z'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+svg.discord-asset { padding: 8px; background: color-mix(in srgb, currentColor 11%, transparent); }
+/* More room for text on small phones */
+@media (max-width: 400px) {
+  .discord-card { gap: 0.45rem; padding: 0.6rem; }
+  .mini-player { padding: 0.65rem; }
+  .player-top { gap: 0.4rem; }
+  .player-controls { gap: 0.2rem; }
+  .ctrl-btn { width: 26px; height: 26px; }
+  .player-cover { width: 36px; height: 36px; }
+  img.discord-asset, svg.discord-asset { width: 36px; height: 36px; }
 }
 </style>
