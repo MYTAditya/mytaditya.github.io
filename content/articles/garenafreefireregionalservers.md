@@ -73,7 +73,7 @@ Before I talk about all the servers, I want to cover the types of regions, altho
 > 15. United Arab Emirates
 > 16. Brunei
 
-> [!NOTE]
+> [!NOTE]+
 > **Emirati** players actually get connected to the **Middle East & Africa** server rather than the **Singapore** server, but it's listed here because it was listed in the Free Fire Guild Region Listing.
 
 <img width="1600" height="720" alt="SG 2" src="https://github.com/user-attachments/assets/62f59bd7-96fc-428b-92f2-85ab671a3d74" />
