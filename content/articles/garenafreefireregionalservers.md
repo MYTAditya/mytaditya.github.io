@@ -213,11 +213,7 @@ either enter your CPF and DOB if you have a CPF number, or just enter your DOB i
 
 <img width="994" height="556" alt="BR 8" src="https://github.com/user-attachments/assets/a7898cf5-aa63-4b6a-aa38-c89c92630627" />
 
-The "Luck Royale" we know is called "Deluxe Menu" on this server,
-
-<img width="174" height="50" alt="BR 9" src="https://github.com/user-attachments/assets/bb0aa0e2-600d-4b71-bb41-851dc1b4fcff" />
-
-featuring a completely separate style and system from "Luck Royale".
+The "Luck Royale" we know is called "Deluxe Menu" on this server, <img width="174" height="50" alt="BR 9" src="https://github.com/user-attachments/assets/bb0aa0e2-600d-4b71-bb41-851dc1b4fcff" /> featuring a completely separate style and system from "Luck Royale".
 
 <img width="1600" height="720" alt="BR 10" src="https://github.com/user-attachments/assets/ccff9970-be81-4cbc-94d7-39e17e13b653" />
 
