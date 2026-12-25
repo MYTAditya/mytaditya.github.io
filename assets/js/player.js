@@ -1,14 +1,17 @@
 // One player per tab. Tabs share state: only one tab makes sound, all show and control it.
 (function () {
-  const COVER = "https://i1.sndcdn.com/artworks-24UT7UzWHbeNAya7-4R911Q-t500x500.jpg";
-  const DISCORD_USER_ID = "808184827177336832";
+  const config = (document.getElementById("player-config") || {}).dataset || {};
   const KEY = "mana_player";
   const TAB = Math.random().toString(36).slice(2);
   const channel = window.BroadcastChannel ? new BroadcastChannel(KEY) : null;
   const $ = (id) => document.getElementById(id);
 
   const state = { playing: false, position: 0, duration: 0 };
-  try { state.position = Number(JSON.parse(localStorage.getItem(KEY)).position) || 0; } catch (e) {}
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    if (saved.track === config.music) state.position = Number(saved.position) || 0;
+  } catch (e) {}
+  let fetchedTitle = "";
 
   let widget = null;
   let pendingSeek = null;
@@ -20,7 +23,7 @@
   const remoteAlive = () => remote && Date.now() - remote.seen < 5000;
   const send = (msg) => channel && channel.postMessage(Object.assign({ from: TAB }, msg));
   const save = () => {
-    try { localStorage.setItem(KEY, JSON.stringify({ position: state.position })); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify({ position: state.position, track: config.music })); } catch (e) {}
   };
   const publish = () => { if (isOwner) { send({ type: "state", state }); save(); } };
   const fmt = (ms) => {
@@ -31,6 +34,13 @@
   function render() {
     const btn = $("sc-toggle");
     if (!btn) return; // this page has no player UI; audio carries on
+    const title = $("sc-title");
+    if (!title.textContent && fetchedTitle) {
+      title.textContent = fetchedTitle;
+      $("sc-title-wrap").classList.remove("is-hidden");
+      syncLayout();
+    }
+    $("sc-title-wrap").classList.toggle("is-hidden", !title.textContent);
     $("sc-icon-play").classList.toggle("is-hidden", state.playing);
     $("sc-icon-pause").classList.toggle("is-hidden", !state.playing);
     btn.setAttribute("aria-pressed", String(state.playing));
@@ -112,7 +122,14 @@
   if (window.SC && $("sc-widget")) {
     widget = SC.Widget($("sc-widget"));
     const E = SC.Widget.Events;
-    widget.bind(E.READY, () => widget.getDuration((ms) => { state.duration = ms || 0; render(); }));
+    widget.bind(E.READY, () => {
+      widget.getDuration((ms) => { state.duration = ms || 0; render(); });
+      // Used only when hugo.toml has no title
+      if (widget.getCurrentSound) widget.getCurrentSound((sound) => {
+        fetchedTitle = (sound && sound.title) || "";
+        render();
+      });
+    });
     widget.bind(E.PLAY, () => {
       isOwner = true; remote = null; state.playing = true;
       if (pendingSeek) widget.seekTo(pendingSeek);
@@ -132,7 +149,7 @@
   }
 
   // Try each image address in turn; hide the image if none of them load
-  function setImage(img, urls) {
+  function setImage(img, urls, done) {
     const list = urls.filter(Boolean);
     const key = list.join(" ");
     if (img.dataset.key === key) return;
@@ -141,6 +158,7 @@
     const next = () => {
       img.classList.toggle("is-hidden", i >= list.length);
       if (i < list.length) img.src = list[i++];
+      if (done) done();
     };
     img.onerror = next;
     next();
@@ -163,7 +181,10 @@
 
     const user = d.discord_user || {};
     $("dc-username").textContent = user.global_name || user.username || "";
-    if (user.avatar) $("dc-avatar").src = `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=128`;
+    setImage($("dc-avatar"), [
+      user.avatar && `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=128`,
+      config.logo,
+    ]);
 
     // Server tag, shown only if the account displays one
     const guild = user.primary_guild;
@@ -188,10 +209,13 @@
 
     // Game art, else the game's app icon (dcdn.dstn.to is a third-party lookup), else nothing
     const id = game && game.application_id;
-    setImage($("dc-asset"), game ? [
+    const art = $("dc-asset");
+    const gamepad = () => $("dc-asset-fallback").classList.toggle("is-hidden", !(game && art.classList.contains("is-hidden")));
+    setImage(art, game ? [
       assetUrl(id, game.assets && game.assets.large_image),
       id && `https://dcdn.dstn.to/app-icons/${id}.png?size=128`,
-    ] : []);
+    ] : [], gamepad);
+    gamepad();
     syncLayout();
   }
 
@@ -221,7 +245,8 @@
     if (cover) {
       cover.onerror = () => cover.classList.add("is-hidden");
       cover.classList.remove("is-hidden");
-      cover.src = COVER;
+      if (config.cover) cover.src = config.cover;
+      else cover.classList.add("is-hidden");
     }
     isSeeking = false;
     render();
@@ -238,16 +263,19 @@
 
   // Refresh every 15 seconds so a new game shows up without reloading
   function loadPresence() {
-    fetch(`https://api.lanyard.rest/v1/users/${DISCORD_USER_ID}`, { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : null))
+    fetch(`https://api.lanyard.rest/v1/users/${encodeURIComponent(config.discord)}`, { cache: "no-store" })
+      // 404 means the account is not connected to Lanyard; other errors keep the last status
+      .then((r) => (r.ok || r.status === 404 ? r.json() : null))
       .then((res) => {
-        const d = res && res.data;
-        if (!d) return;
-        presence = d.discord_status && d.discord_status !== "offline" ? d : null;
+        if (!res) return;
+        const d = res.success === false ? null : res.data;
+        presence = d && d.discord_status && d.discord_status !== "offline" ? d : null;
         renderPresence();
       })
       .catch(() => {});
   }
-  loadPresence();
-  setInterval(loadPresence, 15000);
+  if (config.discord) {
+    loadPresence();
+    setInterval(loadPresence, 15000);
+  }
 })();
