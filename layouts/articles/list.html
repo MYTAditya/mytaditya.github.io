@@ -13,10 +13,10 @@
       {{ range .Pages.ByDate.Reverse }}
         {{ partial "post-card.html" (dict "page" . "limit" 0) }}
       {{ end }}
+      <br>
     </div>
 
     <div class="articles-back" style="display: grid; place-items: center">
-      <br>
       <a href="{{ "/" | relLangURL }}">
         <svg
           xmlns="http://www.w3.org/2000/svg"
