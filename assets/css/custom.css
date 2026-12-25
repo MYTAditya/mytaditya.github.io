@@ -335,3 +335,21 @@ article header,
     flex-direction: column;
   }
 }
+
+/* Keep article and About images inside the page on every screen size */
+.post-content-main img,
+.about-content-full img {
+  max-width: 100%;
+  object-fit: contain;
+}
+/* Shrink proportionally. Only for images that declare a width, so small
+   height-only icons (such as height="25") keep their size */
+.post-content-main img[width],
+.about-content-full img[width] {
+  height: auto;
+}
+.post-content-main img.center-img,
+.about-content-full img.center-img {
+  display: block;
+  margin-inline: auto;
+}
