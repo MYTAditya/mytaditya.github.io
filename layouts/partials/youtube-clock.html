@@ -4,11 +4,8 @@
   {{ $name := $yt.name | default (strings.TrimPrefix "@" $id) }}
   {{ $avatar := "images/logo.png" | relURL }}
   {{ with $yt.avatar }}{{ $avatar = . }}{{ end }}
-  {{ $url := printf "https://www.youtube.com/channel/%s" $id }}
-  {{ if hasPrefix $id "@" }}{{ $url = printf "https://www.youtube.com/%s" $id }}{{ end }}
-
   {{/* player.js fills in the live picture, name and subscriber count */}}
-  <a class="side-card yt-card" href="{{ $url }}" data-channel="{{ $id }}" target="_blank" rel="noopener">
+  <div class="side-card yt-card" data-channel="{{ $id }}">
     <img class="yt-avatar" src="{{ $avatar }}" alt="" referrerpolicy="no-referrer" />
     <div class="side-info">
       <div class="player-marquee"><div class="side-title">{{ $name }}</div></div>
@@ -18,7 +15,7 @@
         <span class="yt-subs"></span>
       </div>
     </div>
-  </a>
+  </div>
 {{ end }}
 
 {{ with (site.Params.clock | default dict).timezone }}
