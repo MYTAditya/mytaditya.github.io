@@ -363,3 +363,33 @@ article header,
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
+
+/* Two-column home page: the logo floats over the whole height of the text column */
+@media (min-width: 769px) {
+  .hero-image {
+    position: relative;
+    align-self: stretch;
+  }
+  .hero-image .hero-logo {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: max-content;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transform: translateX(-50%);
+    animation: hero-travel 8s ease-in-out infinite alternate;
+  }
+}
+@keyframes hero-travel {
+  from { top: 0; transform: translate(-50%, 0); }
+  to { top: 100%; transform: translate(-50%, -100%); }
+}
+@media (min-width: 769px) and (prefers-reduced-motion: reduce) {
+  .hero-image .hero-logo {
+    animation: none;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
