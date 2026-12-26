@@ -353,3 +353,13 @@ article header,
   display: block;
   margin-inline: auto;
 }
+
+/* Wide tables scroll sideways inside their own box; small ones are unaffected */
+.post-content-main table,
+.about-content-full table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
