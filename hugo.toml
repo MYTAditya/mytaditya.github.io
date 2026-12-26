@@ -32,6 +32,13 @@ theme = "mana"
   artist = "KORDHELL"
   cover = "https://i1.sndcdn.com/artworks-24UT7UzWHbeNAya7-4R911Q-t500x500.jpg"
 
+[params.youtube]
+  channelId = "@MasteredYTAditya"
+  name = "Mastered YT Aditya"
+
+[params.clock]
+  timeZone = "Asia/Kolkata"
+
 [params.social]
   youtube = "https://www.youtube.com/c/MasteredYTAditya"
   discord = "https://discord.com/users/808184827177336832"
