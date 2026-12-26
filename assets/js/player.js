@@ -259,6 +259,84 @@
   window.addEventListener("resize", syncLayout, { passive: true });
   if (document.fonts) document.fonts.ready.then(syncLayout);
 
+  // Live YouTube details, asked for by the visitor's browser
+  let channel_ = null;
+
+  function renderChannel() {
+    const card = document.querySelector(".yt-card");
+    if (!card || !channel_) return;
+    const info = channel_.snippet;
+    const stats = channel_.statistics;
+    card.querySelector(".side-title").textContent = info.title;
+    card.querySelector(".yt-handle").textContent = info.customUrl || "";
+    const avatar = card.querySelector(".yt-avatar");
+    const picture = info.thumbnails.medium.url;
+    if (avatar.getAttribute("src") !== picture) avatar.src = picture;
+    const line = card.querySelector(".yt-count");
+    line.classList.toggle("is-hidden", stats.hiddenSubscriberCount);
+    const n = Number(stats.subscriberCount);
+    const count = n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : n >= 1e3 ? (n / 1e3).toFixed(1) + "K" : String(n);
+    card.querySelector(".yt-subs").textContent = `${count} Subscribers`;
+    syncLayout();
+  }
+
+  function loadChannel() {
+    const card = document.querySelector(".yt-card");
+    if (!card || !config.youtubeKey || document.hidden) return;
+    const id = card.dataset.channel;
+    const query = new URLSearchParams({ part: "snippet,statistics", key: config.youtubeKey });
+    query.set(id.startsWith("@") ? "forHandle" : "id", id);
+    fetch(`https://www.googleapis.com/youtube/v3/channels?${query}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        if (res && res.items && res.items[0]) { channel_ = res.items[0]; renderChannel(); }
+      })
+      .catch(() => {});
+  }
+  setInterval(loadChannel, 60000);
+
+  // Clock for the time zone set in hugo.toml
+  function renderClock() {
+    const card = $("clock-card");
+    if (!card) return;
+    const now = new Date();
+    const zone = card.dataset.zone;
+    let p;
+    try {
+      p = {};
+      new Intl.DateTimeFormat("en-US", {
+        timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric",
+        hour: "numeric", minute: "numeric", second: "numeric",
+      }).formatToParts(now).forEach((x) => { p[x.type] = Number(x.value); });
+    } catch (e) { return; } // unknown time zone: the card stays hidden
+    const pad = (n) => String(n).padStart(2, "0");
+    $("clock-time").textContent = `${p.hour % 12 || 12}:${pad(p.minute)}:${pad(p.second)}`;
+    $("clock-period").textContent = p.hour < 12 ? "AM" : "PM";
+
+    // en-US gives "MST", en-IN gives "IST"; otherwise a GMT offset is shown
+    const abbr = (locale) => new Intl.DateTimeFormat(locale, { timeZone: zone, timeZoneName: "short" })
+      .formatToParts(now).find((x) => x.type === "timeZoneName").value;
+    let name = abbr("en-US");
+    if (name.startsWith("GMT")) name = abbr("en-IN");
+    const date = now.toLocaleDateString("en-US", { timeZone: zone, weekday: "short", month: "short", day: "numeric" });
+    $("clock-date").textContent = `${date} · ${name}`;
+
+    // Difference between that zone and the visitor's own clock
+    const there = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute);
+    const here = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours(), now.getMinutes());
+    const diff = Math.round((there - here) / 60000);
+    const abs = Math.abs(diff);
+    const gap = diff ? `${diff < 0 ? "-" : "+"}${Math.floor(abs / 60)}h${abs % 60 ? ` ${abs % 60}m` : ""}` : "same";
+    $("clock-yours").textContent = `Your time: ${pad(now.getHours())}:${pad(now.getMinutes())} (${gap})`;
+
+    const turn = (id, deg) => $(id).setAttribute("transform", `rotate(${deg} 50 50)`);
+    turn("clock-hour", (p.hour % 12) * 30 + p.minute / 2);
+    turn("clock-minute", p.minute * 6 + p.second / 10);
+    turn("clock-second", p.second * 6);
+    card.classList.remove("is-hidden");
+  }
+  setInterval(renderClock, 1000);
+
   // Called on first load and after every soft navigation
   window.initPlayerUI = function () {
     const cover = $("player-cover-img");
@@ -271,6 +349,9 @@
     isSeeking = false;
     render();
     renderPresence();
+    renderClock();
+    if (channel_) renderChannel();
+    else loadChannel();
     syncLayout();
     if (observer) observer.disconnect();
     const wrap = document.querySelector(".mana-widgets");
