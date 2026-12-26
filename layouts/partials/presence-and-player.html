@@ -99,6 +99,8 @@
     </div>
   </section>
   {{ end }}
+
+  {{ partial "youtube-clock.html" . }}
 </div>
 
 <style>
@@ -477,4 +479,32 @@ svg.discord-asset { padding: 8px; background: color-mix(in srgb, currentColor 11
   -webkit-mask: radial-gradient(circle at 3.5px 3.5px, transparent 4.7px, #000 5.2px);
   mask: radial-gradient(circle at 3.5px 3.5px, transparent 4.7px, #000 5.2px);
 }
+/* YouTube and clock cards */
+.side-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0.75rem 0.85rem;
+  border-radius: 14px;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.side-card.is-hidden { display: none; }
+.side-card:hover {
+  border-color: var(--accent-primary, #a9e43a);
+  box-shadow: 0 0 16px var(--accent-primary-rgba-05, rgba(169, 228, 58, 0.5));
+}
+.yt-avatar, .clock-face { width: 54px; height: 54px; flex: 0 0 auto; }
+.yt-avatar { border-radius: 50%; object-fit: cover; }
+.side-info { flex: 1; min-width: 0; line-height: 1.35; }
+.side-title { display: inline-block; white-space: nowrap; font-weight: 700; font-size: 1.05rem; }
+.side-title small { font-size: 0.7rem; opacity: 0.7; }
+.side-sub { display: inline-flex; align-items: center; gap: 0.3rem; white-space: nowrap; font-size: 0.8rem; opacity: 0.75; }
+.side-sub.is-hidden { display: none; }
+.side-faint { opacity: 0.55; }
 </style>
