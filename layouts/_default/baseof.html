@@ -35,6 +35,7 @@
       data-discord="{{ with site.Params.discord }}{{ .userid }}{{ end }}"
       data-music="{{ $music.url }}"
       data-cover="{{ $cover }}"
+      data-youtube-key="{{ os.Getenv "HUGO_YOUTUBE_API_KEY" }}"
       data-logo="{{ "images/logo.png" | relURL }}"></div>
     {{ with $music.url }}
     <iframe id="sc-widget" title="SoundCloud player" width="1" height="1" tabindex="-1"
