@@ -8,18 +8,18 @@
   --glass-border: rgba(255, 255, 255, 0.09);
   --border-color: var(--glass-border);
 
-  --accent-primary: #a9e43a;
-  --accent-mid-purple: #01c45b;
-  --accent-light-purple: #a9e43a;
-  --accent-hover: #01c45b;
+  --accent-primary: var(--brand-primary);
+  --accent-mid-purple: var(--brand-secondary);
+  --accent-light-purple: var(--brand-primary);
+  --accent-hover: var(--brand-secondary);
 
-  --accent-primary-rgba-03: rgba(169, 228, 58, 0.3);
-  --accent-primary-rgba-05: rgba(169, 228, 58, 0.5);
-  --accent-light-purple-rgba-01: rgba(169, 228, 58, 0.1);
-  --accent-light-purple-rgba-03: rgba(169, 228, 58, 0.3);
-  --accent-mid-purple-rgba-05: rgba(1, 196, 91, 0.05);
-  --accent-mid-purple-rgba-01: rgba(1, 196, 91, 0.1);
-  --accent-mid-purple-rgba-02: rgba(1, 196, 91, 0.2);
+  --accent-primary-rgba-03: color-mix(in srgb, var(--brand-primary) 30%, transparent);
+  --accent-primary-rgba-05: color-mix(in srgb, var(--brand-primary) 50%, transparent);
+  --accent-light-purple-rgba-01: color-mix(in srgb, var(--brand-primary) 10%, transparent);
+  --accent-light-purple-rgba-03: color-mix(in srgb, var(--brand-primary) 30%, transparent);
+  --accent-mid-purple-rgba-05: color-mix(in srgb, var(--brand-secondary) 5%, transparent);
+  --accent-mid-purple-rgba-01: color-mix(in srgb, var(--brand-secondary) 10%, transparent);
+  --accent-mid-purple-rgba-02: color-mix(in srgb, var(--brand-secondary) 20%, transparent);
 
   --tag-color: var(--accent-primary);
 }
@@ -28,7 +28,7 @@ body {
   background-color: #050505;
   background-image: radial-gradient(
     circle at 50% 25%,
-    rgba(169, 228, 58, 0.05) 0%,
+    color-mix(in srgb, var(--brand-primary) 5%, transparent) 0%,
     rgba(5, 5, 5, 0.92) 55%,
     #000000 100%
   );
@@ -57,24 +57,24 @@ article header,
 [data-theme="light"] {
   --bg-deep: #ffffff;
   --bg-primary: #ffffff;
-  --glass-border: rgba(1, 196, 91, 0.5);
-  --accent-primary: #01c45b;
-  --accent-mid-purple: #a9e43a;
-  --accent-light-purple: #01c45b;
-  --accent-secondary: #01c45b;
-  --accent-hover: #a9e43a;
+  --glass-border: color-mix(in srgb, var(--brand-secondary) 50%, transparent);
+  --accent-primary: var(--brand-secondary);
+  --accent-mid-purple: var(--brand-primary);
+  --accent-light-purple: var(--brand-secondary);
+  --accent-secondary: var(--brand-secondary);
+  --accent-hover: var(--brand-primary);
   --border-color: var(--glass-border);
 
-  --accent-primary-rgba-03: rgba(1, 196, 91, 0.3);
-  --accent-primary-rgba-05: rgba(1, 196, 91, 0.5);
-  --accent-light-purple-rgba-01: rgba(1, 196, 91, 0.1);
-  --accent-light-purple-rgba-03: rgba(1, 196, 91, 0.3);
-  --accent-mid-purple-rgba-05: rgba(169, 228, 58, 0.05);
-  --accent-mid-purple-rgba-01: rgba(169, 228, 58, 0.1);
-  --accent-mid-purple-rgba-02: rgba(169, 228, 58, 0.2);
+  --accent-primary-rgba-03: color-mix(in srgb, var(--brand-secondary) 30%, transparent);
+  --accent-primary-rgba-05: color-mix(in srgb, var(--brand-secondary) 50%, transparent);
+  --accent-light-purple-rgba-01: color-mix(in srgb, var(--brand-secondary) 10%, transparent);
+  --accent-light-purple-rgba-03: color-mix(in srgb, var(--brand-secondary) 30%, transparent);
+  --accent-mid-purple-rgba-05: color-mix(in srgb, var(--brand-primary) 5%, transparent);
+  --accent-mid-purple-rgba-01: color-mix(in srgb, var(--brand-primary) 10%, transparent);
+  --accent-mid-purple-rgba-02: color-mix(in srgb, var(--brand-primary) 20%, transparent);
 
-  --tag-bg: rgba(1, 196, 91, 0.1);
-  --tag-color: #01c45b;
+  --tag-bg: color-mix(in srgb, var(--brand-secondary) 10%, transparent);
+  --tag-color: var(--brand-secondary);
 }
 
 [data-theme="light"] .sticky-header {
@@ -86,8 +86,8 @@ article header,
   background-color: #ffffff;
   background-image: radial-gradient(
     circle at center,
-    rgba(169, 228, 58, 0.2) 0%,
-    rgba(1, 196, 91, 0.1) 40%,
+    color-mix(in srgb, var(--brand-primary) 20%, transparent) 0%,
+    color-mix(in srgb, var(--brand-secondary) 10%, transparent) 40%,
     #ffffff 100%
   );
 }
