@@ -2,7 +2,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="language" content="{{ site.Language.LanguageCode }}">
-<meta name="theme-color" content="#A9E43A">
+{{- $colors := site.Params.theme | default dict -}}
+{{- $primary := $colors.primary | default "#a9e43a" -}}
+{{- $secondary := $colors.secondary | default "#01c45b" -}}
+<meta name="theme-color" content="{{ $primary }}">
+{{ printf "<style>:root{--brand-primary:%s;--brand-secondary:%s}</style>" $primary $secondary | safeHTML }}
 <script>
   // Set theme immediately to prevent flash
   (function () {
