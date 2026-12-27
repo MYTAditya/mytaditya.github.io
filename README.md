@@ -13,7 +13,7 @@ You might think that why the whole website is open-source, because it'll turn in
 
 ### Copyright Notices
 
-Except where otherwise noted, the source code for this website is provided under the DO WHAT THE F*CK YOU WANT PUBLIC LICENSE. Certain portions are subject to different licensing terms.
+Except where otherwise noted, the source code for this website is provided under the ISC License. Certain portions are subject to different licensing terms.
 
 Hugo Mana Theme (`./themes`): Copyright (c) 2024 Livour under MIT License. All rights reserved.
 
