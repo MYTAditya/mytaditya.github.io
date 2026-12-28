@@ -4,9 +4,9 @@ url: 'about'
 ---
 
 <!-- The banner is distributed under CC-BY-NC-ND-4.0 -->
-<img id="banner-img" alt="Official Banner" src="https://github.com/user-attachments/assets/adb9c341-1853-427a-99af-7adb1d5008ee" />
+<img alt="Official Banner" src="https://github.com/user-attachments/assets/fc6af5db-a014-4b11-9ced-3e53577de1e0" />
 
-<img id="line-img" alt="---" src="https://www.animatedimages.org/data/media/562/animated-line-image-0386.gif" />
+<img alt="---" src="https://www.animatedimages.org/data/media/562/animated-line-image-0386.gif" />
 
 <img id="typing-img" alt="Typing SVG" src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&pause=1000&color=A9E43A&center=true&width=1000&lines=Mastered+YT+Aditya;Game+Dev+%7C+Gamer+%7C+Artist+%7C+Animator;Developer+by+Code%2C+Artist+by+Passion%2C+Gamer+by+Heart!;Turning+Ideas+into+Games%2C+Apps+%26+Videos+-+One+Click+at+a+Time!;Gaming+%2B+Art+%2B+Coding+%3D+The+MYTAditya+Universe!;Create%2C+Code%2C+Play%2C+Animate%2C+Build+-+The+Ultimate+Digital+Creator!;From+Games+to+Apps%2C+Art+to+Code+-+One+Channel%2C+Endless+Skills!;MYTAditya%3A+From+Player+to+Creator!;MYTAditya%3A+Play%2C+Develop%2C+Dominate!;MYTAditya%3A+Logic+in+Code%2C+Creativity+in+Art!;MYTAditya%3A+Mastering+Every+Pixel+%26+Line+of+Code!" />
 
